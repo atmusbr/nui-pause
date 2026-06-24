@@ -3,7 +3,7 @@ import { ref, computed, onMounted } from "vue";
 import { formatDate } from "@utils/formatDate";
 import PageTitle from "@components/PageTitle.vue";
 import Loading from "@components/Loading.vue";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import Trophy from "@icons/Trophy.vue";
 import Medal from "@icons/Medal.vue";
 import ArrowUpLine from "@icons/ArrowUpLine.vue";
@@ -53,7 +53,9 @@ onMounted(() => load(direction.value, true));
       <div class="flex items-center w-full text-white/50">
         <div class="p-3 text-center w-[7.5%] min-w-[7.5%]">Posição</div>
         <div class="p-3 text-left flex-1">Nome</div>
-        <div class="p-3 text-center w-[12.5%] min-w-[12.5%]">Tipo sanguíneo</div>
+        <div class="p-3 text-center w-[12.5%] min-w-[12.5%]"
+          >Tipo sanguíneo</div
+        >
         <div class="p-3 text-center w-[16%] min-w-[16%]">Último login</div>
         <div
           class="p-3 text-center w-[12.5%] min-w-[12.5%] transition-colors cursor-pointer hover:text-white/80"

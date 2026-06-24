@@ -7,8 +7,7 @@ const instances = new WeakMap();
  * ou um objeto de opções. Reaproveita uma única `MaskInput` por elemento.
  */
 export const maska = (el, binding) => {
-  const input =
-    el instanceof HTMLInputElement ? el : el.querySelector("input");
+  const input = el instanceof HTMLInputElement ? el : el.querySelector("input");
   if (input == null || input?.type === "file") return;
 
   let options = {};

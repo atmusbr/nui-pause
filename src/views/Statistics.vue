@@ -2,7 +2,7 @@
 import { ref, onMounted } from "vue";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { formatDate } from "@utils/formatDate";
 import PageTitle from "@components/PageTitle.vue";
 import Container from "@components/Container.vue";
@@ -88,7 +88,10 @@ onMounted(() => {
           class="py-3 pr-3 text-left flex-1 text-white flex items-center gap-2"
         >
           <Chart
-            :class="['size-4 min-w-4', theme.grayscale ? 'text-white/50' : 'text-main']"
+            :class="[
+              'size-4 min-w-4',
+              theme.grayscale ? 'text-white/50' : 'text-main',
+            ]"
           />
           <p>Últimos registros</p>
         </div>

@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/vue";
 import { Controller, FreeMode, Mousewheel } from "swiper/modules";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { formatDuration } from "@utils/formatDuration";
 import PageTitle from "@components/PageTitle.vue";
 import Container from "@components/Container.vue";
@@ -91,7 +91,10 @@ onMounted(() => {
         <div class="flex items-center gap-4">
           <div class="flex items-center gap-2">
             <Clock
-              :class="['size-4 min-w-4', theme.grayscale ? 'text-white/50' : 'text-main']"
+              :class="[
+                'size-4 min-w-4',
+                theme.grayscale ? 'text-white/50' : 'text-main',
+              ]"
             />
             <p class="text-white/50">
               {{
@@ -109,7 +112,9 @@ onMounted(() => {
           </div>
           <div class="w-0.5 h-6 bg-white/10"></div>
           <div class="flex items-center gap-2">
-            <p class="text-white/50">Pontos para resgatar cada item do passe:</p>
+            <p class="text-white/50"
+              >Pontos para resgatar cada item do passe:</p
+            >
             <p class="font-semibold">
               {{ format(settings.battlepass.necessary) }}
             </p>
@@ -222,7 +227,9 @@ onMounted(() => {
             :class="[
               'vertical-lr rotate-180 flex items-center justify-center w-9 min-w-9 max-w-9 py-4 rounded font-semibold',
               [
-                theme.grayscale ? 'bg-white text-from' : 'bg-main text-mainText',
+                theme.grayscale
+                  ? 'bg-white text-from'
+                  : 'bg-main text-mainText',
                 hasPremium ? '' : 'opacity-50',
               ],
             ]"
@@ -243,7 +250,10 @@ onMounted(() => {
               <SwiperSlide
                 v-for="(item, index) in settings.battlepass.premium"
                 :key="`premium-${index}`"
-                :class="['relative w-32 ml-2.5 first:ml-0', { 'opacity-50': !hasPremium }]"
+                :class="[
+                  'relative w-32 ml-2.5 first:ml-0',
+                  { 'opacity-50': !hasPremium },
+                ]"
               >
                 <div
                   v-if="!hasPremium"
@@ -300,9 +310,7 @@ onMounted(() => {
         <p>{{ format(settings.battlepass.price) }}</p>
       </div>
       <button
-        v-if="
-          settings.battlepass.finish > 0 && timeLeft > 0 && !hasPremium
-        "
+        v-if="settings.battlepass.finish > 0 && timeLeft > 0 && !hasPremium"
         :class="[
           'flex items-center py-2 px-4 rounded tracking-widest transition-colors cursor-pointer',
           theme.grayscale
@@ -326,7 +334,10 @@ onMounted(() => {
       <p class="text-white/50 text-center px-12">
         Você deseja realmente comprar o passe de batalha pelo valor de
         <span
-          :class="['font-semibold', theme.grayscale ? 'text-white' : 'text-main']"
+          :class="[
+            'font-semibold',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]"
         >
           <Diamond class="size-3.5 min-w-3.5 -mt-0.5 inline-flex mx-0.5" />
           {{ format(settings.battlepass.price) }}</span

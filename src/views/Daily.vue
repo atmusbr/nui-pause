@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import PageTitle from "@components/PageTitle.vue";
 import Container from "@components/Container.vue";
 import Loading from "@components/Loading.vue";

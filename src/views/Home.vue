@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/vue";
 import { Autoplay, Navigation, Mousewheel, FreeMode } from "swiper/modules";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { applyDiscount } from "@utils/applyDiscount";
 import { itemImage } from "@utils/itemImage";
 import Container from "@components/Container.vue";
@@ -166,7 +166,9 @@ onMounted(async () => {
                         ]"
                       >
                         <Diamond class="w-3.5 h-3.5" />
-                        <p>{{ format(applyDiscount(sale.Price, sale.Discount)) }}</p>
+                        <p>{{
+                          format(applyDiscount(sale.Price, sale.Discount))
+                        }}</p>
                       </div>
                       <p
                         v-if="sale.Discount && sale.Discount < 1"
@@ -212,7 +214,9 @@ onMounted(async () => {
                 <p class="font-semibold text truncate">
                   {{ settings.player.Name }}
                 </p>
-                <p class="text-white/50 text-sm">{{ settings.player.Playing }}</p>
+                <p class="text-white/50 text-sm">{{
+                  settings.player.Playing
+                }}</p>
               </div>
               <Container
                 class="flex items-center justify-center text-sm ml-auto py-2 px-3 min-w-max"
@@ -227,7 +231,10 @@ onMounted(async () => {
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <Card
-                  :class="['w-4 h-4', theme.grayscale ? 'text-white' : 'text-main']"
+                  :class="[
+                    'w-4 h-4',
+                    theme.grayscale ? 'text-white' : 'text-main',
+                  ]"
                 />
                 <p class="text-white/40">Saldo atual:</p>
               </div>
@@ -236,7 +243,10 @@ onMounted(async () => {
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <Diamond
-                  :class="['w-4 h-4', theme.grayscale ? 'text-white' : 'text-main']"
+                  :class="[
+                    'w-4 h-4',
+                    theme.grayscale ? 'text-white' : 'text-main',
+                  ]"
                 />
                 <p class="text-white/40">Diamantes:</p>
               </div>
@@ -245,7 +255,10 @@ onMounted(async () => {
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <Medic
-                  :class="['w-4 h-4', theme.grayscale ? 'text-white' : 'text-main']"
+                  :class="[
+                    'w-4 h-4',
+                    theme.grayscale ? 'text-white' : 'text-main',
+                  ]"
                 />
                 <p class="text-white/40">Plano de Saúde:</p>
               </div>
@@ -261,7 +274,10 @@ onMounted(async () => {
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <Heart
-                  :class="['w-4 h-4', theme.grayscale ? 'text-white' : 'text-main']"
+                  :class="[
+                    'w-4 h-4',
+                    theme.grayscale ? 'text-white' : 'text-main',
+                  ]"
                 />
                 <p class="text-white/40">Tipo sanguíneo:</p>
               </div>
@@ -314,7 +330,10 @@ onMounted(async () => {
               : 'h-52 min-h-52 max-h-52',
           ]"
         >
-          <template v-for="e in Math.min(3, settings.homeBoxes.length)" :key="e">
+          <template
+            v-for="e in Math.min(3, settings.homeBoxes.length)"
+            :key="e"
+          >
             <router-link
               v-if="hasBox(e - 1)"
               :to="{
@@ -365,7 +384,9 @@ onMounted(async () => {
                   <p class="font-semibold text-center">
                     {{ getBox(e - 1).Name }}
                   </p>
-                  <div class="rounded bg-from/70 py-1 px-4 flex items-center gap-2">
+                  <div
+                    class="rounded bg-from/70 py-1 px-4 flex items-center gap-2"
+                  >
                     <div
                       :class="[
                         'flex items-center gap-1.5',
@@ -385,7 +406,9 @@ onMounted(async () => {
                       </p>
                     </div>
                     <p
-                      v-if="getBox(e - 1).Discount && getBox(e - 1).Discount < 1"
+                      v-if="
+                        getBox(e - 1).Discount && getBox(e - 1).Discount < 1
+                      "
                       class="line-through text-xs opacity-20"
                     >
                       {{ format(getBox(e - 1).Price) }}
@@ -446,9 +469,7 @@ onMounted(async () => {
             <Diamond class="w-3.5 h-3.5" />
             <p>
               {{
-                format(
-                  applyDiscount(selectedSale.Price, selectedSale.Discount),
-                )
+                format(applyDiscount(selectedSale.Price, selectedSale.Discount))
               }}
             </p>
           </div>
@@ -459,7 +480,9 @@ onMounted(async () => {
             {{ format(selectedSale.Price) }}
           </p>
         </div>
-        <p class="mt-8 text-white/50">Deseja realmente finalizar essa compra?</p>
+        <p class="mt-8 text-white/50"
+          >Deseja realmente finalizar essa compra?</p
+        >
       </div>
     </Dialog>
   </div>

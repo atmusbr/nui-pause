@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import PageTitle from "@components/PageTitle.vue";
 import Container from "@components/Container.vue";
 import Barcode from "@icons/Barcode.vue";

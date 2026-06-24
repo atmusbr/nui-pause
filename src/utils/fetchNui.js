@@ -1,22 +1,27 @@
 /**
- * Chamada NUI via fetch. Resolve o resource automaticamente
- * (`GetParentResourceName`) quando não informado.
- * @param {string} method
- * @param {any} [data]
- * @param {string} [resource]
+ * Realiza uma chamada NUI para o resource do FiveM via fetch nativo.
+ * @param {string} method - Nome do callback NUI registrado no client.
+ * @param {object} [data] - Dados enviados no corpo da requisição.
+ * @param {string} [resource] - Nome do resource (sobrescreve o detectado).
+ * @returns {Promise<any>} Resposta (JSON) do callback.
+ * @throws {Error} Quando a resposta HTTP não for ok.
  */
-export async function fetchNui(method, data, resource) {
-  const res =
+export default async function fetchNui(method, data, resource) {
+  const resourceName =
     resource ??
     (typeof GetParentResourceName === "function"
       ? GetParentResourceName()
       : "nui-fallback");
-  const response = await fetch(`https://${res}/${String(method)}`, {
+
+  const response = await fetch(`https://${resourceName}/${String(method)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data ?? {}),
   });
-  if (!response.ok)
+
+  if (!response.ok) {
     throw new Error(`HTTP error on ${String(method)}: ${response.status}`);
+  }
+
   return await response.json();
 }

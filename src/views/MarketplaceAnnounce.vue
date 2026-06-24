@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { itemImage } from "@utils/itemImage";
 import PageTitle from "@components/PageTitle.vue";
 import Container from "@components/Container.vue";
@@ -64,7 +64,8 @@ const cancel = () => {
     confirming.value = true;
     fetchNui("MarketplaceCancel", { Index: selected.value.Key })
       .then((res) => {
-        if (res && selected.value) ads.value.splice(selected.value.Index - 1, 1);
+        if (res && selected.value)
+          ads.value.splice(selected.value.Index - 1, 1);
       })
       .finally(() => openDialog(false));
   }
@@ -210,7 +211,9 @@ onMounted(() => {
             <p>{{ theme.currency }}{{ format(selected.Price) }}</p>
           </div>
         </div>
-        <p class="mt-2 text-white/50">Deseja realmente encerrar esse anúncio?</p>
+        <p class="mt-2 text-white/50"
+          >Deseja realmente encerrar esse anúncio?</p
+        >
       </div>
     </Dialog>
   </div>

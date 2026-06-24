@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 
 export const useSettingsStore = defineStore("settings", () => {
   const display = ref(false);
@@ -70,13 +70,18 @@ export const useSettingsStore = defineStore("settings", () => {
   const filteredStore = computed(() =>
     store.value.activeCategory === "Todos" || store.value.categories.length <= 0
       ? storeList.value
-      : storeList.value.filter((i) => i.Category === store.value.activeCategory),
+      : storeList.value.filter(
+          (i) => i.Category === store.value.activeCategory,
+        ),
   );
 
   const filteredFurnitures = computed(() =>
-    furnitures.value.activeCategory === "Todos" || furnitures.value.categories.length <= 0
+    furnitures.value.activeCategory === "Todos" ||
+    furnitures.value.categories.length <= 0
       ? furnituresList.value
-      : furnituresList.value.filter((i) => i.Category === furnitures.value.activeCategory),
+      : furnituresList.value.filter(
+          (i) => i.Category === furnitures.value.activeCategory,
+        ),
   );
 
   return {

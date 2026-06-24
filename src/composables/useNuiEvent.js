@@ -5,10 +5,11 @@ let isListenerRegistered = false;
 let messageListener = null;
 
 /**
- * Registra um handler para mensagens NUI no formato `{ Action, Payload }`.
+ * Registra um handler para mensagens NUI no formato `{ Action, Payload }`
+ * enviadas via `SendNUIMessage`. Remove-se automaticamente no unmount.
  * @param {string} action
  * @param {(payload: any) => void} callback
- * @returns {() => void}
+ * @returns {() => void} Função para remover o handler manualmente.
  */
 export function useNuiEvent(action, callback) {
   const instance = getCurrentInstance();

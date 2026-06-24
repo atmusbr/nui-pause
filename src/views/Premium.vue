@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/vue";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import { notify } from "@stores/notifications";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { applyDiscount } from "@utils/applyDiscount";
 import { formatDuration } from "@utils/formatDuration";
 import PageTitle from "@components/PageTitle.vue";
@@ -241,7 +241,9 @@ onMounted(() => {
             ]"
           >
             <Diamond class="w-3.5 h-3.5" />
-            <p>{{ format(applyDiscount(selected.Price, selected.Discount)) }}</p>
+            <p>{{
+              format(applyDiscount(selected.Price, selected.Discount))
+            }}</p>
           </div>
           <p
             v-if="selected.Discount && selected.Discount < 1"

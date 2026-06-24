@@ -156,7 +156,10 @@ watch(open, async (value) => {
     <div
       :class="[
         'relative z-0 w-full ring-1 ring-white/5 rounded pl-3 h-12 transition-colors flex items-center',
-        [open ? 'bg-white/10' : 'bg-white/[0.025]', disabled ? '' : 'cursor-pointer'],
+        [
+          open ? 'bg-white/10' : 'bg-white/[0.025]',
+          disabled ? '' : 'cursor-pointer',
+        ],
       ]"
       @click="toggle"
     >

@@ -3,7 +3,7 @@ import { ref, computed, watch, onMounted } from "vue";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import { notify } from "@stores/notifications";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { itemImage } from "@utils/itemImage";
 import { maska as vMaska } from "@directives/maska";
 import PageTitle from "@components/PageTitle.vue";
@@ -114,7 +114,10 @@ const announce = () => {
             if (res && selected.value) {
               if (amount.value == selected.value.Amount)
                 items.value.splice(selected.value.Index - 1, 1);
-              else if (selected.value && items.value[selected.value.Index - 1]) {
+              else if (
+                selected.value &&
+                items.value[selected.value.Index - 1]
+              ) {
                 const idx = selected.value.Index - 1;
                 if (
                   items.value[idx] &&

@@ -7,9 +7,17 @@
  * @param {string} labelTemplate
  * @param {boolean} [isArray]
  */
-export function formatString(data, valueTemplate, labelTemplate, isArray = false) {
+export function formatString(
+  data,
+  valueTemplate,
+  labelTemplate,
+  isArray = false,
+) {
   const resolve = (template, item, numeric = false) => {
-    const result = template.replace(/{{(.*?)}}/g, (_, key) => item[key.trim()] || "");
+    const result = template.replace(
+      /{{(.*?)}}/g,
+      (_, key) => item[key.trim()] || "",
+    );
     const isNumeric = /^\d+$/.test(result);
     const out = isNumeric ? parseInt(result, 10) : result;
     return numeric && isNumeric ? out : result;

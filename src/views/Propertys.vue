@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { applyDiscount } from "@utils/applyDiscount";
 import { formatDuration } from "@utils/formatDuration";
 import { tooltip as vTooltip } from "@directives/tooltip";
@@ -80,7 +80,8 @@ onMounted(() => {
       if (data) owned.value = data;
     })
     .finally(() => (loading.value = false));
-  settings.propertys.activeCategory = settings.propertys.categories[0] || "Todas";
+  settings.propertys.activeCategory =
+    settings.propertys.categories[0] || "Todas";
 });
 </script>
 
@@ -126,7 +127,9 @@ onMounted(() => {
               <div
                 class="relative flex-1 w-full flex flex-col items-center gap-4 p-4 overflow-hidden"
               >
-                <p class="relative text-xl font-semibold">{{ selected.Name }}</p>
+                <p class="relative text-xl font-semibold">{{
+                  selected.Name
+                }}</p>
                 <div
                   class="relative rounded bg-from/70 py-1 px-4 flex items-center gap-2"
                 >
@@ -138,7 +141,9 @@ onMounted(() => {
                   >
                     <Diamond class="w-3.5 h-3.5" />
                     <p>
-                      {{ format(applyDiscount(selected.Price, selected.Discount)) }}
+                      {{
+                        format(applyDiscount(selected.Price, selected.Discount))
+                      }}
                     </p>
                   </div>
                   <p
@@ -263,7 +268,9 @@ onMounted(() => {
                       ]"
                     >
                       <Diamond class="w-3.5 h-3.5" />
-                      <p>{{ format(applyDiscount(prop.Price, prop.Discount)) }}</p>
+                      <p>{{
+                        format(applyDiscount(prop.Price, prop.Discount))
+                      }}</p>
                     </div>
                     <p
                       v-if="prop.Discount && prop.Discount < 1"

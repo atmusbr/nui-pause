@@ -3,7 +3,7 @@ import { ref, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { applyDiscount } from "@utils/applyDiscount";
 import { itemImage } from "@utils/itemImage";
 import PageTitle from "@components/PageTitle.vue";
@@ -16,7 +16,9 @@ const route = useRoute();
 const router = useRouter();
 const settings = useSettingsStore();
 
-const id = Array.isArray(route.params.id) ? route.params.id[0] : route.params.id;
+const id = Array.isArray(route.params.id)
+  ? route.params.id[0]
+  : route.params.id;
 const box = settings.boxes.find((_, i) => i.toString() === id);
 if (!box) router.push({ name: "Boxes" });
 
@@ -161,7 +163,9 @@ import { formatNumber as format } from "@utils/formatNumber";
               ]"
             >
               <Diamond class="w-3.5 h-3.5" />
-              <p>{{ format(box ? applyDiscount(box.Price, box.Discount) : 0) }}</p>
+              <p>{{
+                format(box ? applyDiscount(box.Price, box.Discount) : 0)
+              }}</p>
             </div>
             <p
               v-if="box && box.Discount < 1"
@@ -208,10 +212,7 @@ import { formatNumber as format } from "@utils/formatNumber";
           </Container>
         </div>
       </template>
-      <div
-        v-else
-        class="flex-1 flex items-center justify-center text-white/50"
-      >
+      <div v-else class="flex-1 flex items-center justify-center text-white/50">
         Não existem recompensas nessa caixa.
       </div>
     </div>

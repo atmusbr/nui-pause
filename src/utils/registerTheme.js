@@ -1,6 +1,7 @@
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
-import { hexToRgb, rgbToHsl, hslToRgb, darkenColor } from "@utils/useColors";
+import fetchNui from "@utils/fetchNui";
+import useColors from "@utils/useColors";
+const { hexToRgb, rgbToHsl, hslToRgb, darkenColor } = useColors;
 
 /**
  * Busca o tema no server (`vrp`) e aplica as CSS vars + variáveis do store
@@ -61,7 +62,11 @@ export async function registerTheme(config) {
         );
 
       if (entry.fromTo) {
-        const from = hslToRgb(hsl.h, hsl.s === 0 ? hsl.s : fromHsl.s, fromHsl.l);
+        const from = hslToRgb(
+          hsl.h,
+          hsl.s === 0 ? hsl.s : fromHsl.s,
+          fromHsl.l,
+        );
         const to = hslToRgb(hsl.h, hsl.s === 0 ? hsl.s : toHsl.s, toHsl.l);
         document.documentElement.style.setProperty(
           "--from",

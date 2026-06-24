@@ -3,7 +3,7 @@ import { ref, computed, onMounted } from "vue";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import { notify } from "@stores/notifications";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { applyDiscount } from "@utils/applyDiscount";
 import { itemImage } from "@utils/itemImage";
 import { maska as vMaska } from "@directives/maska";
@@ -102,7 +102,8 @@ const buy = () => {
 };
 
 onMounted(() => {
-  settings.furnitures.activeCategory = settings.furnitures.categories[0] || "Todos";
+  settings.furnitures.activeCategory =
+    settings.furnitures.categories[0] || "Todos";
 });
 </script>
 
@@ -132,7 +133,9 @@ onMounted(() => {
                 ]"
               >
                 <Diamond class="w-3.5 h-3.5" />
-                <p>{{ format(applyDiscount(selected.Price, selected.Discount)) }}</p>
+                <p>{{
+                  format(applyDiscount(selected.Price, selected.Discount))
+                }}</p>
               </div>
               <p
                 v-if="selected.Discount && selected.Discount < 1"
@@ -150,7 +153,9 @@ onMounted(() => {
               ]"
               v-html="selected.Description"
             ></div>
-            <div class="mt-6 flex items-stretch gap-5 w-full h-14 min-h-14 max-h-14">
+            <div
+              class="mt-6 flex items-stretch gap-5 w-full h-14 min-h-14 max-h-14"
+            >
               <Container class="flex-1 h-full flex items-stretch p-2.5 gap-2.5">
                 <button
                   :class="[
@@ -258,7 +263,9 @@ onMounted(() => {
                 v-if="item.Discount && item.Discount < 1"
                 :class="[
                   'absolute top-0 left-1/2 -translate-x-1/2 whitespace-nowrap text-center py-1 px-2 rounded-b text-xs',
-                  theme.grayscale ? 'bg-white/20 text-white' : 'bg-from/50 text-main',
+                  theme.grayscale
+                    ? 'bg-white/20 text-white'
+                    : 'bg-from/50 text-main',
                 ]"
               >
                 {{ Math.floor(Math.abs(100 * (item.Discount - 1))) }}% OFF
@@ -338,7 +345,9 @@ onMounted(() => {
             {{ format(selected.Price * amount) }}
           </p>
         </div>
-        <p class="mt-8 text-white/50">Deseja realmente finalizar essa compra?</p>
+        <p class="mt-8 text-white/50"
+          >Deseja realmente finalizar essa compra?</p
+        >
         <Container class="mt-8 w-full flex items-center gap-4 p-2">
           <p class="flex-1 text-left truncate pl-4">É um presente?</p>
           <div
@@ -351,7 +360,9 @@ onMounted(() => {
                   'absolute top-1/2 left-0 -translate-y-1/2 w-1/2 h-full rounded flex items-center justify-center font-semibold transition-all',
                   isGift
                     ? 'translate-x-full ' +
-                      (theme.grayscale ? 'bg-white text-from' : 'bg-main text-mainText')
+                      (theme.grayscale
+                        ? 'bg-white text-from'
+                        : 'bg-main text-mainText')
                     : 'bg-white/15',
                 ]"
               >
@@ -360,7 +371,10 @@ onMounted(() => {
             </div>
           </div>
         </Container>
-        <Container v-if="isGift" class="mt-2 w-full flex items-center gap-4 p-2">
+        <Container
+          v-if="isGift"
+          class="mt-2 w-full flex items-center gap-4 p-2"
+        >
           <p class="flex-1 text-left truncate pl-4">Passaporte</p>
           <input
             type="text"

@@ -2,7 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
-import { fetchNui } from "@utils/fetchNui";
+import fetchNui from "@utils/fetchNui";
 import { itemImage } from "@utils/itemImage";
 import PageTitle from "@components/PageTitle.vue";
 import Container from "@components/Container.vue";
@@ -70,7 +70,8 @@ const confirm = () => {
     confirming.value = true;
     fetchNui("MarketplaceBuy", { Index: selected.value.Index })
       .then((res) => {
-        if (res && selected.value) ads.value.splice(selected.value.Index - 1, 1);
+        if (res && selected.value)
+          ads.value.splice(selected.value.Index - 1, 1);
       })
       .finally(() => openDialog(false));
   }
@@ -214,7 +215,9 @@ onMounted(() => {
           @click="openDialog(true, ad.Index)"
           :disabled="ad.Passport == settings.player.Passport"
         >
-          {{ ad.Passport == settings.player.Passport ? "Seu anúncio" : "Comprar" }}
+          {{
+            ad.Passport == settings.player.Passport ? "Seu anúncio" : "Comprar"
+          }}
         </button>
       </Container>
     </div>
@@ -247,7 +250,9 @@ onMounted(() => {
             <p>{{ theme.currency }}{{ format(selected.Price) }}</p>
           </div>
         </div>
-        <p class="mt-2 text-white/50">Deseja realmente finalizar essa compra?</p>
+        <p class="mt-2 text-white/50"
+          >Deseja realmente finalizar essa compra?</p
+        >
       </div>
     </Dialog>
   </div>

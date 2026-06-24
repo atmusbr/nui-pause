@@ -60,7 +60,10 @@ import { formatNumber as format } from "@utils/formatNumber";
           :stroke-width="3"
           :stroke-dasharray="circumference"
           :stroke-dashoffset="circumference * ((100 - percent) / 100)"
-          :class="['transition-all', theme.grayscale ? 'stroke-white' : 'stroke-main']"
+          :class="[
+            'transition-all',
+            theme.grayscale ? 'stroke-white' : 'stroke-main',
+          ]"
         />
       </svg>
       <p
