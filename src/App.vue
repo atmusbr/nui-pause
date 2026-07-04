@@ -1,20 +1,24 @@
 <script setup>
 import { watch, onMounted } from "vue";
 import { useRouter } from "vue-router";
+
 import { theme } from "@stores/theme";
 import { useSettingsStore } from "@stores/settings";
 import { notify } from "@stores/notifications";
+
 import { useNuiEvent } from "@composables/useNuiEvent";
 import { useKeyboard } from "@composables/useKeyboard";
+
 import { registerTheme } from "@utils/registerTheme";
 import fetchNui from "@utils/fetchNui";
 import { formatString } from "@utils/formatString";
-import { formatNumber, formatWeight } from "@utils/formatNumber";
+
 import Container from "@components/Container.vue";
 import Loading from "@components/Loading.vue";
 import MenuLink from "@components/MenuLink.vue";
 import Toasts from "@components/Toasts.vue";
 import Tooltip from "@components/Tooltip.vue";
+
 import Logo from "@icons/Logo.vue";
 import Grid from "@icons/Grid.vue";
 import Star from "@icons/Star.vue";
@@ -33,18 +37,10 @@ import Map from "@icons/Map.vue";
 import Settings from "@icons/Settings.vue";
 import Logout from "@icons/Logout.vue";
 import Furniture from "@icons/Furniture.vue";
+import Tutorials from "@icons/Tutorials.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
-
-const rarity = {
-  common: "Comum",
-  rare: "Raro",
-  epic: "Épico",
-  legendary: "Lendário",
-};
-const format = formatNumber;
-const weight = (item) => formatWeight((item.Amount || 1) * item.Data.Weight);
 
 const loadConfig = async () => {
   settings.loading = true;
@@ -173,7 +169,7 @@ useKeyboard("Escape", () => {
 watch(
   () => settings.display,
   () => {
-    settings.hideItemTooltip();
+    settings.hideTooltip();
   },
 );
 
@@ -197,6 +193,7 @@ onMounted(async () => {
     pause: {
       variable: "menus",
       default: {
+        tutorials: true,
         premium: true,
         propertys: true,
         store: true,
@@ -387,6 +384,13 @@ onMounted(async () => {
               @click="settings.close('Hud')"
             />
             <MenuLink
+              v-if="theme.menus?.tutorials"
+              :icon="Tutorials"
+              title="Tutoriais"
+              as="button"
+              @click="settings.close('Tutorials')"
+            />
+            <MenuLink
               v-if="theme.menus?.map"
               :icon="Map"
               title="Mapa"
@@ -411,65 +415,6 @@ onMounted(async () => {
         </template>
       </div>
     </Transition>
-    <Tooltip
-      :visible="settings.display && settings.tooltip.visible"
-      :mouseX="settings.tooltip.mouseX"
-      :mouseY="settings.tooltip.mouseY"
-    >
-      <div v-if="settings.tooltip.item">
-        <h3 class="text-lg font-semibold">
-          {{ settings.tooltip.item.Data.Name }}
-        </h3>
-        <p
-          v-if="settings.tooltip.item.Data.Description"
-          class="text-white/50 text-xs mt-1"
-          v-html="settings.tooltip.item.Data.Description"
-        ></p>
-        <div class="border-t border-white/10 my-3"></div>
-        <div class="text-xs space-y-1">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-white/50">Quantidade:</span>
-            <span>x{{ format(settings.tooltip.item.Amount) }}</span>
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-white/50">Peso:</span>
-            <span>{{ weight(settings.tooltip.item) }} Kg</span>
-          </div>
-          <div
-            v-if="
-              settings.tooltip.item.Data.Economy &&
-              settings.tooltip.item.Data.Economy > 0
-            "
-            class="flex items-center justify-between gap-2"
-          >
-            <span class="text-white/50">Economia:</span>
-            <span
-              >{{ theme.currency
-              }}{{ format(settings.tooltip.item.Data.Economy) }}</span
-            >
-          </div>
-          <div
-            v-if="
-              settings.tooltip.item.Data.Rarity &&
-              rarity[settings.tooltip.item.Data.Rarity]
-            "
-            class="flex items-center justify-between gap-2"
-          >
-            <span class="text-white/50">Raridade:</span>
-            <span
-              :class="{
-                'text-common': 'common' == settings.tooltip.item.Data.Rarity,
-                'text-rare': 'rare' == settings.tooltip.item.Data.Rarity,
-                'text-epic': 'epic' == settings.tooltip.item.Data.Rarity,
-                'text-legendary':
-                  'legendary' == settings.tooltip.item.Data.Rarity,
-              }"
-            >
-              {{ rarity[settings.tooltip.item.Data.Rarity] }}
-            </span>
-          </div>
-        </div>
-      </div>
-    </Tooltip>
+    <Tooltip />
   </div>
 </template>

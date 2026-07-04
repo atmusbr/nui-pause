@@ -32,7 +32,7 @@ export const useSettingsStore = defineStore("settings", () => {
   const boxes = ref([]);
   const marketplaceTax = ref(0);
   const daily = ref(0);
-  const tooltip = ref({ visible: false, mouseX: 0, mouseY: 0, item: null });
+  const tooltip = ref({ display: false, position: { x: 0, y: 0 }, item: null });
 
   // Junta a lista crua da loja com os metadados de item do tema.
   const storeList = computed(() =>
@@ -104,20 +104,26 @@ export const useSettingsStore = defineStore("settings", () => {
     sales,
     filteredStore,
     filteredFurnitures,
-    showItemTooltip: (event, item) => {
-      tooltip.value.visible = true;
-      tooltip.value.mouseX = event.clientX;
-      tooltip.value.mouseY = event.clientY;
-      tooltip.value.item = item;
+    showTooltip: (event, item) => {
+      const itemName = item.Item.split("-")[0];
+      if (!itemName) return null;
+
+      const itemData = theme.value.items[itemName];
+      if (!itemData) return;
+
+      tooltip.value.display = true;
+      tooltip.value.position.x = event.clientX;
+      tooltip.value.position.y = event.clientY;
+      tooltip.value.item = { ...item, Data: itemData };
     },
-    hideItemTooltip: () => {
-      tooltip.value.visible = false;
+    hideTooltip: () => {
+      tooltip.value.display = false;
       tooltip.value.item = null;
     },
     updateTooltipPosition: (event) => {
-      if (tooltip.value.visible) {
-        tooltip.value.mouseX = event.clientX;
-        tooltip.value.mouseY = event.clientY;
+      if (tooltip.value.display) {
+        tooltip.value.position.x = event.clientX;
+        tooltip.value.position.y = event.clientY;
       }
     },
     close: (action) => {

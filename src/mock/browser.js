@@ -1517,7 +1517,7 @@ if (import.meta.env.DEV && isBrowser()) {
     Store: {
       All: true,
       List: {
-        a_c_cat_01: { Category: "Domésticos", Discount: 1.0, Price: 7000 },
+        a_c_cat_01: { Category: "Domésticos", Discount: 1.0, Price: 7000, Gift: true },
         a_c_husky: { Category: "Domésticos", Discount: 1.0, Price: 7000 },
         a_c_poodle: { Category: "Domésticos", Discount: 1.0, Price: 7000 },
         a_c_pug: { Category: "Domésticos", Discount: 1.0, Price: 7000 },
@@ -1538,7 +1538,7 @@ if (import.meta.env.DEV && isBrowser()) {
         instagram: { Category: "Personagem", Discount: 1.0, Price: 260 },
         lockpickplus: { Category: "Utilidades", Discount: 1.0, Price: 2500 },
         mapgps: { Category: "Utilidades", Discount: 1.0, Price: 2000 },
-        markers: { Category: "Grupos", Discount: 0.5, Price: 400 },
+        markers: { Category: "Grupos", Discount: 0.5, Price: 400, Gift: true },
         moneywash: { Category: "Lavagem", Discount: 1.0, Price: 5000 },
         namechange: { Category: "Utilidades", Discount: 1.0, Price: 1000 },
         premiumplate: { Category: "Veículos", Discount: 1.0, Price: 5000 },

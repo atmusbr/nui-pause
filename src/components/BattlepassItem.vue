@@ -17,8 +17,8 @@ const emit = defineEmits(["rescue"]);
 const settings = useSettingsStore();
 
 const rescue = () => emit("rescue", props.mode, props.number);
-const onEnter = (e) => settings.showItemTooltip(e, props.item);
-const onLeave = () => settings.hideItemTooltip();
+const onEnter = (e) => settings.showTooltip(e, props.item);
+const onLeave = () => settings.hideTooltip();
 const onMove = (e) => settings.updateTooltipPosition(e);
 
 import { formatNumber as format } from "@utils/formatNumber";

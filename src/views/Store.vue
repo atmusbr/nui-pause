@@ -347,7 +347,7 @@ onMounted(() => {
         <p class="mt-8 text-white/50"
           >Deseja realmente finalizar essa compra?</p
         >
-        <Container class="mt-8 w-full flex items-center gap-4 p-2">
+        <Container v-if="selected.Gift" class="mt-8 w-full flex items-center gap-4 p-2">
           <p class="flex-1 text-left truncate pl-4">É um presente?</p>
           <div
             class="relative bg-white/[0.025] w-40 h-10 rounded-md p-1 cursor-pointer"

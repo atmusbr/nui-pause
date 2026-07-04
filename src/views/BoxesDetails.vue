@@ -88,6 +88,7 @@ const open = async () => {
 };
 
 import { formatNumber as format } from "@utils/formatNumber";
+import BoxItem from "@/components/BoxItem.vue";
 </script>
 
 <template>
@@ -128,22 +129,13 @@ import { formatNumber as format } from "@utils/formatNumber";
                 <div class="translate-x-1/2">
                   <div class="flex items-center gap-2" :style="rouletteStyle">
                     <template v-for="n in 22" :key="n">
-                      <Container
+                      <BoxItem
                         v-for="(reward, ri) in box.Rewards"
+                        class="w-44 min-w-44 max-w-44"
                         :key="`${n}-${ri}`"
-                        class="p-3 flex flex-col items-center gap-4 w-44 min-w-44 max-w-44"
-                      >
-                        <div class="w-full text-right text-white/50 text-xs">
-                          x{{ format(reward.Amount) }}
-                        </div>
-                        <img
-                          :src="itemImage(reward.Image)"
-                          class="aspect-square w-9/12 object-contain object-center"
-                        />
-                        <Container class="text-center truncate p-2 w-full">
-                          {{ reward.Name }}
-                        </Container>
-                      </Container>
+                        :reward="reward"
+                        :disabled="spinning"
+                      />
                     </template>
                   </div>
                 </div>
@@ -197,6 +189,11 @@ import { formatNumber as format } from "@utils/formatNumber";
           }}
         </button>
         <div class="grid grid-cols-7 gap-2.5">
+          <BoxItem
+            v-for="(reward, ri) in box.Rewards"
+            :key="`box-item-${ri}`"
+            :reward="reward"
+          />
           <Container
             v-for="(reward, ri) in box.Rewards"
             :key="ri"
@@ -224,23 +221,11 @@ import { formatNumber as format } from "@utils/formatNumber";
       :icon="Box"
       confirm-text="Ok"
     >
-      <Container
+      <BoxItem
         v-if="won"
-        class="mx-auto p-3 flex flex-col items-center gap-4 w-full min-w-44"
-      >
-        <div class="w-full text-right text-white/50 text-xs">
-          x{{ format(won.Amount) }}
-        </div>
-        <div class="w-44 flex items-center justify-center">
-          <img
-            :src="itemImage(won.Image)"
-            class="aspect-square w-9/12 object-contain object-center"
-          />
-        </div>
-        <Container class="text-center truncate p-2 w-full">
-          {{ won.Name }}
-        </Container>
-      </Container>
+        :reward="won"
+        :size="'small'"
+      />
     </Dialog>
   </div>
 </template>

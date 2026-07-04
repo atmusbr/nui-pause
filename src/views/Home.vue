@@ -2,11 +2,13 @@
 import { ref, computed, onMounted } from "vue";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Autoplay, Navigation, Mousewheel, FreeMode } from "swiper/modules";
+import { notify } from "@/stores/notifications";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import fetchNui from "@utils/fetchNui";
 import { applyDiscount } from "@utils/applyDiscount";
 import { itemImage } from "@utils/itemImage";
+import { maska as vMaska } from "@directives/maska";
 import Container from "@components/Container.vue";
 import Loading from "@components/Loading.vue";
 import Empty from "@components/Empty.vue";
@@ -43,6 +45,8 @@ const hasBox = (index) => {
   return i >= 0 && settings.boxes[i] !== undefined;
 };
 
+const giftPassport = ref("");
+const isGift = ref(false);
 const selectedKey = ref(null);
 const selectedSale = computed(() =>
   settings.sales.find((e) => e.Key === selectedKey.value),
@@ -61,24 +65,38 @@ const openDialog = (show, key) => {
 };
 
 const buy = () => {
-  if (!confirming.value && selectedKey.value && selectedSale.value) {
-    confirming.value = true;
-    fetchNui("StoreBuy", { Index: selectedKey.value, Amount: 1 })
-      .then((res) => {
-        if (res && selectedSale.value) {
-          settings.player.Gemstone -= applyDiscount(
-            selectedSale.value.Price,
-            selectedSale.value.Discount,
-          );
-          shopping.value.unshift({
-            Index: selectedSale.value.Index,
-            Name: settings.player.Name,
-            Amount: 1,
-          });
-        }
-      })
-      .finally(() => openDialog(false));
-  }
+  if (
+    confirming.value ||
+    typeof selectedKey.value !== "string" ||
+    !selectedSale.value
+  )
+    return;
+  if (isGift.value && (!giftPassport.value || giftPassport.value.length < 1))
+    return notify({
+      type: "vermelho",
+      title: "Erro",
+      text: "Por favor, insira um passaporte válido para presentear.",
+    });
+  confirming.value = true;
+  fetchNui("StoreBuy", {
+    Index: selectedKey.value,
+    Amount: 1,
+    Passport: isGift.value ? parseInt(giftPassport.value) : undefined,
+  })
+    .then((res) => {
+      if (res && selectedSale.value) {
+        settings.player.Gemstone -= applyDiscount(
+          selectedSale.value.Price,
+          selectedSale.value.Discount,
+        );
+        shopping.value.unshift({
+          Index: selectedSale.value.Index,
+          Name: settings.player.Name,
+          Amount: 1,
+        });
+      }
+    })
+    .finally(() => openDialog(false));
 };
 
 onMounted(async () => {
@@ -444,18 +462,21 @@ onMounted(async () => {
       :show="!(!dialogShow || !selectedSale)"
       @close="openDialog(false)"
       @confirm="buy"
-      title="Compras"
+      title="Loja"
       :icon="Bag"
-      confirm-text="Comprar"
+      :confirm-text="isGift ? 'Presentear' : 'Comprar'"
       :loading="confirming"
     >
       <div
         v-if="selectedSale"
-        class="flex flex-col items-center text-center gap-6"
+        class="flex flex-col items-center text-center"
       >
         <p class="text-xl font-semibold">{{ selectedSale.Name }}</p>
-        <Container class="size-28 p-2.5 mt-5 relative">
-          <img :src="itemImage(selectedSale.Index)" class="size-full" />
+        <Container class="size-28 min-h-28 p-2.5 mt-5 relative">
+          <p class="absolute top-2 right-2 text-xs text-white/50">
+            x1
+          </p>
+          <img :src="itemImage(selectedSale.Index)" class="w-full h-full" />
         </Container>
         <div
           class="relative -mt-3 rounded bg-black/50 py-1 px-4 flex items-center gap-2"
@@ -475,7 +496,7 @@ onMounted(async () => {
           </div>
           <p
             v-if="selectedSale.Discount && selectedSale.Discount < 1"
-            class="line-through text-xs opacity-30"
+            class="line-through text-xs opacity-20"
           >
             {{ format(selectedSale.Price) }}
           </p>
@@ -483,6 +504,41 @@ onMounted(async () => {
         <p class="mt-8 text-white/50"
           >Deseja realmente finalizar essa compra?</p
         >
+        <Container v-if="selectedSale.Gift" class="mt-8 w-full flex items-center gap-4 p-2">
+          <p class="flex-1 text-left truncate pl-4">É um presente?</p>
+          <div
+            class="relative bg-white/[0.025] w-40 h-10 rounded-md p-1 cursor-pointer"
+            @click="isGift = !isGift"
+          >
+            <div class="relative size-full">
+              <div
+                :class="[
+                  'absolute top-1/2 left-0 -translate-y-1/2 w-1/2 h-full rounded flex items-center justify-center font-semibold transition-all',
+                  isGift
+                    ? 'translate-x-full ' +
+                      (theme.grayscale
+                        ? 'bg-white text-from'
+                        : 'bg-main text-mainText')
+                    : 'bg-white/15',
+                ]"
+              >
+                {{ isGift ? "SIM" : "NÃO" }}
+              </div>
+            </div>
+          </div>
+        </Container>
+        <Container
+          v-if="isGift"
+          class="mt-2 w-full flex items-center gap-4 p-2"
+        >
+          <p class="flex-1 text-left truncate pl-4">Passaporte</p>
+          <input
+            type="text"
+            class="w-40 rounded-md bg-white/[0.025] text-center py-2 px-4"
+            v-model="giftPassport"
+            v-maska="'############'"
+          />
+        </Container>
       </div>
     </Dialog>
   </div>
