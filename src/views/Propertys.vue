@@ -105,11 +105,11 @@ onMounted(() => {
           >
             <template v-if="selected">
               <img
-                :src="`./images/propertys/${selected.Image}.png`"
+                :src="`./images/propertys/${selected.Image}.webp`"
                 class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full opacity-30"
               />
               <img
-                :src="`./images/propertys/${selected.Image}.png`"
+                :src="`./images/propertys/${selected.Image}.webp`"
                 class="w-full object-cover object-center aspect-video gradient-mask-b-50 -mb-20"
               />
               <button
@@ -247,11 +247,11 @@ onMounted(() => {
                 @click="selectedIndex = prop.Index"
               >
                 <img
-                  :src="`./images/propertys/${prop.Image}.png`"
+                  :src="`./images/propertys/${prop.Image}.webp`"
                   class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full opacity-30"
                 />
                 <img
-                  :src="`./images/propertys/${prop.Image}.png`"
+                  :src="`./images/propertys/${prop.Image}.webp`"
                   class="w-full object-cover object-center aspect-video gradient-mask-b-50 -mb-20"
                 />
                 <div
@@ -297,7 +297,7 @@ onMounted(() => {
     >
       <div v-if="selected" class="flex flex-col items-center text-center gap-6">
         <img
-          :src="`./images/propertys/${selected.Image}.png`"
+          :src="`./images/propertys/${selected.Image}.webp`"
           class="w-full aspect-video object-cover object-center rounded-t gradient-mask-b-50 -mb-20"
         />
         <div class="flex-1 flex flex-col items-center gap-4">

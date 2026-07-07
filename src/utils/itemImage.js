@@ -6,6 +6,6 @@ import isBrowser from "@utils/isBrowser";
  */
 export function itemImage(index) {
   if (import.meta.env.DEV && isBrowser())
-    return `https://atmusbr.github.io/inventory/${index}.png`;
-  return `nui://vrp/config/inventory/${index}.png`;
+    return `https://atmusbr.github.io/inventory/${index}.webp`;
+  return `nui://vrp/config/inventory/${index}.webp`;
 }

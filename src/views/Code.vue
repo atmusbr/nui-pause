@@ -20,8 +20,8 @@ const redeem = () => {
     <Container
       class="flex-1 flex flex-col items-center justify-center p-6 gap-6"
     >
-      <Container class="w-40 h-40 p-6">
-        <img :src="'./images/barcode.png'" class="mix-blend-luminosity" />
+      <Container class="size-40 p-6">
+        <img :src="'./images/barcode.webp'" class="mix-blend-luminosity" />
       </Container>
       <p class="text-white/50 w-96 text-center">
         Se você tiver um código, insira-o no campo abaixo e você receberá a

@@ -96,8 +96,8 @@ onMounted(() => {
         </Container>
         <div class="flex-1 flex items-center justify-center">
           <img
-            :src="`./images/daily${day <= current ? 'rescued' : ''}.png`"
-            class="w-20 h-20"
+            :src="`./images/daily${day <= current ? 'rescued' : ''}.webp`"
+            class="size-20"
           />
         </div>
         <button

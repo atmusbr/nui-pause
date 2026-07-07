@@ -49,7 +49,7 @@ import { formatNumber as format } from "@utils/formatNumber";
           </div>
           <div class="flex flex-col items-center p-4">
             <img
-              :src="`./images/boxes/${box.Image}.png`"
+              :src="`./images/boxes/${box.Image}.webp`"
               loading="lazy"
               class="aspect-square w-9/12"
             />

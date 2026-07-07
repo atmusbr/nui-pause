@@ -389,7 +389,7 @@ onMounted(async () => {
                     >
                       <img
                         v-if="getBox(e - 1)"
-                        :src="`./images/boxes/${getBox(e - 1)?.Image}.png`"
+                        :src="`./images/boxes/${getBox(e - 1)?.Image}.webp`"
                         class="size-32 min-w-32 aspect-square -rotate-[15deg]"
                       />
                     </div>

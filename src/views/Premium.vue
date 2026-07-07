@@ -122,7 +122,7 @@ onMounted(() => {
             class="w-full h-full flex flex-col items-center gap-4 text-center p-4"
           >
             <img
-              :src="`./images/premium/${item.Image}.png`"
+              :src="`./images/premium/${item.Image}.webp`"
               class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full opacity-30"
             />
             <div
@@ -138,7 +138,7 @@ onMounted(() => {
             </div>
             <Container class="relative w-28 h-28 p-2.5">
               <img
-                :src="`./images/premium/${item.Image}.png`"
+                :src="`./images/premium/${item.Image}.webp`"
                 class="w-full h-full"
               />
             </Container>
@@ -229,7 +229,7 @@ onMounted(() => {
       <div v-if="selected" class="flex flex-col items-center text-center gap-4">
         <Container class="w-28 h-28 p-2.5">
           <img
-            :src="`./images/premium/${selected.Image}.png`"
+            :src="`./images/premium/${selected.Image}.webp`"
             class="w-full h-full"
           />
         </Container>
