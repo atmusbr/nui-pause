@@ -194,19 +194,6 @@ import BoxItem from "@/components/BoxItem.vue";
             :key="`box-item-${ri}`"
             :reward="reward"
           />
-          <Container
-            v-for="(reward, ri) in box.Rewards"
-            :key="ri"
-            class="p-3 flex flex-col items-center gap-4 w-full"
-          >
-            <div class="w-full text-right text-white/50 text-xs">
-              x{{ format(reward.Amount) }}
-            </div>
-            <img :src="itemImage(reward.Image)" class="aspect-square w-9/12" />
-            <Container class="text-center truncate p-2 w-full">
-              {{ reward.Name }}
-            </Container>
-          </Container>
         </div>
       </template>
       <div v-else class="flex-1 flex items-center justify-center text-white/50">
