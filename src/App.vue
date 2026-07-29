@@ -1,25 +1,22 @@
 <script setup>
-import { watch, onMounted } from "vue";
+import { computed, watch, onMounted } from "vue";
 import { useRouter } from "vue-router";
 
 import { theme } from "@stores/theme";
 import { useSettingsStore } from "@stores/settings";
 import { notify } from "@stores/notifications";
-
 import { useNuiEvent } from "@composables/useNuiEvent";
 import { useKeyboard } from "@composables/useKeyboard";
-
+import { tooltip as vTooltip } from "@directives/tooltip";
 import { registerTheme } from "@utils/registerTheme";
 import fetchNui from "@utils/fetchNui";
 import { formatString } from "@utils/formatString";
 
-import Container from "@components/Container.vue";
 import Loading from "@components/Loading.vue";
 import MenuLink from "@components/MenuLink.vue";
 import Toasts from "@components/Toasts.vue";
 import Tooltip from "@components/Tooltip.vue";
 
-import Scribble from "@icons/Scribble.vue";
 import Grid from "@icons/Grid.vue";
 import Star from "@icons/Star.vue";
 import Home from "@icons/Home.vue";
@@ -38,9 +35,41 @@ import Settings from "@icons/Settings.vue";
 import Logout from "@icons/Logout.vue";
 import Furniture from "@icons/Furniture.vue";
 import Tutorials from "@icons/Tutorials.vue";
+import Close from "@icons/Close.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
+
+const primaryMenu = computed(() => [
+  { icon: Grid, title: "Início", name: "Home", enabled: true },
+  { icon: Star, title: "Premium", name: "Premium", enabled: theme.value.menus?.premium },
+  { icon: Home, title: "Propriedades", name: "Propertys", enabled: theme.value.menus?.propertys },
+  { icon: Bag, title: "Loja", name: "Store", enabled: theme.value.menus?.store },
+  { icon: Furniture, title: "Móveis", name: "Furnitures", enabled: theme.value.menus?.furnitures },
+  { icon: Battlepass, title: "Passe", name: "Battlepass", enabled: theme.value.menus?.battlepass },
+  { icon: Box, title: "Caixas", name: "Boxes", enabled: theme.value.menus?.boxes },
+  { icon: Cart, title: "Mercado", name: "Marketplace", enabled: theme.value.menus?.marketplace },
+]);
+
+const activityMenu = computed(() => [
+  { icon: Trophy, title: "Ranking", name: "Ranking", enabled: theme.value.menus?.ranking },
+  { icon: Chart, title: "Estatísticas", name: "Statistics", enabled: theme.value.menus?.statistics },
+  { icon: Gift, title: "Diária", name: "Daily", enabled: theme.value.menus?.daily },
+  { icon: Barcode, title: "Código", name: "Code", enabled: theme.value.menus?.code },
+]);
+
+const gameMenu = computed(() => [
+  { icon: Kills, title: "Skins", action: "Skinweapon", enabled: theme.value.menus?.skinweapon },
+  { icon: Skins, title: "HUD", action: "Hud", enabled: theme.value.menus?.hud },
+  { icon: Tutorials, title: "Tutoriais", action: "Tutorials", enabled: theme.value.menus?.tutorials },
+  { icon: Map, title: "Mapa", action: "Map", enabled: theme.value.menus?.map },
+  { icon: Settings, title: "Configurações", action: "Settings", enabled: theme.value.menus?.settings },
+]);
+
+const navigation = computed(() => [
+  ...primaryMenu.value.filter((item) => item.enabled),
+  ...activityMenu.value.filter((item) => item.enabled),
+]);
 
 const loadConfig = async () => {
   settings.loading = true;
@@ -54,38 +83,38 @@ const loadConfig = async () => {
         Propertys,
         Store,
         Furnitures,
-        Battlepass: Bp,
+        Battlepass: battlepass,
         Boxes,
         MarketplaceTax,
         Daily,
       } = data;
       settings.levels = Levels;
       settings.homeBoxes = HomeBoxes;
-      settings.premium = Premium.map((e) =>
-        Array.isArray(e.Selectables) && e.Selectables.length !== 0
+      settings.premium = Premium.map((entry) =>
+        Array.isArray(entry.Selectables) && entry.Selectables.length !== 0
           ? {
-              ...e,
-              Selectables: e.Selectables.map(({ Name, Options }) => ({
+              ...entry,
+              Selectables: entry.Selectables.map(({ Name, Options }) => ({
                 Name,
                 Options: formatString(Options, "{{Index}}", "{{Name}}", true),
               })),
             }
           : {
-              Name: e.Name,
-              Image: e.Image,
-              Permission: e.Permission,
-              Price: e.Price,
-              Discount: e.Discount,
-              Duration: e.Duration,
-              Rewards: e.Rewards,
+              Name: entry.Name,
+              Image: entry.Image,
+              Permission: entry.Permission,
+              Price: entry.Price,
+              Discount: entry.Discount,
+              Duration: entry.Duration,
+              Rewards: entry.Rewards,
             },
       );
       settings.propertys.list = Propertys;
       settings.propertys.categories = [
         ...new Set(
           settings.propertys.list
-            .map((e) => e.Category)
-            .filter((e) => typeof e === "string" && e.trim() !== ""),
+            .map((entry) => entry.Category)
+            .filter((entry) => typeof entry === "string" && entry.trim() !== ""),
         ),
       ].sort((a, b) => a.localeCompare(b));
       if (settings.propertys.categories.length > 0) {
@@ -96,15 +125,15 @@ const loadConfig = async () => {
       settings.store.categories = [
         ...new Set(
           settings.storeList
-            .map((e) => e.Category)
-            .filter((e) => typeof e === "string" && e.trim() !== ""),
+            .map((entry) => entry.Category)
+            .filter((entry) => typeof entry === "string" && entry.trim() !== ""),
         ),
       ].sort((a, b) => a.localeCompare(b));
       if (settings.store.categories.length > 0) {
         if (Store.All) {
           settings.store.categories.unshift("Todos");
           settings.store.activeCategory = "Todos";
-        } else if (settings.store.categories.length > 0) {
+        } else {
           settings.store.activeCategory = settings.store.categories[0] || "";
         }
       }
@@ -112,29 +141,29 @@ const loadConfig = async () => {
       settings.furnitures.categories = [
         ...new Set(
           settings.furnituresList
-            .map((e) => e.Category)
-            .filter((e) => typeof e === "string" && e.trim() !== ""),
+            .map((entry) => entry.Category)
+            .filter((entry) => typeof entry === "string" && entry.trim() !== ""),
         ),
       ].sort((a, b) => a.localeCompare(b));
       if (settings.furnitures.categories.length > 0) {
         if (Furnitures.All) {
           settings.furnitures.categories.unshift("Todos");
           settings.furnitures.activeCategory = "Todos";
-        } else if (settings.furnitures.categories.length > 0) {
+        } else {
           settings.furnitures.activeCategory =
             settings.furnitures.categories[0] || "";
         }
       }
-      settings.battlepass.necessary = Bp.Necessary;
-      settings.battlepass.price = Bp.Price;
-      settings.battlepass.finish = Bp.Finish;
-      settings.battlepass.free = Bp.Free.map((e) => ({
-        ...e,
-        Data: theme.value.items[e.Item],
+      settings.battlepass.necessary = battlepass.Necessary;
+      settings.battlepass.price = battlepass.Price;
+      settings.battlepass.finish = battlepass.Finish;
+      settings.battlepass.free = battlepass.Free.map((entry) => ({
+        ...entry,
+        Data: theme.value.items[entry.Item],
       }));
-      settings.battlepass.premium = Bp.Premium.map((e) => ({
-        ...e,
-        Data: theme.value.items[e.Item],
+      settings.battlepass.premium = battlepass.Premium.map((entry) => ({
+        ...entry,
+        Data: theme.value.items[entry.Item],
       }));
       settings.boxes = Boxes;
       settings.marketplaceTax = MarketplaceTax;
@@ -146,20 +175,15 @@ const loadConfig = async () => {
 useNuiEvent("Open", () => {
   router.push({ name: "Home" });
   settings.display = true;
-  fetchNui("Avatar", undefined, "mugshot").then((e) => {
-    if (e) settings.player.Avatar = e;
+  fetchNui("Avatar", undefined, "mugshot").then((avatar) => {
+    if (avatar) settings.player.Avatar = avatar;
   });
 });
-useNuiEvent("Notify", (payload) => {
-  const { Title, Message, Type } = payload;
+useNuiEvent("Notify", ({ Title, Message, Type }) => {
   notify({ type: Type, title: Title, text: Message });
 });
-useNuiEvent("UpdateConfig", () => {
-  loadConfig();
-});
-useNuiEvent("Close", () => {
-  settings.display = false;
-});
+useNuiEvent("UpdateConfig", loadConfig);
+useNuiEvent("Close", () => (settings.display = false));
 
 useKeyboard("Escape", () => {
   fetchNui("Close");
@@ -168,9 +192,7 @@ useKeyboard("Escape", () => {
 
 watch(
   () => settings.display,
-  () => {
-    settings.hideTooltip();
-  },
+  () => settings.hideTooltip(),
 );
 
 onMounted(async () => {
@@ -222,198 +244,74 @@ onMounted(async () => {
     <Transition name="fade">
       <div
         v-if="settings.display"
-        class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none"
-      >
-        <div class="opacity-50">
-          <Scribble
-            :class="[
-              'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
-          <Scribble
-            :class="[
-              'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
-          <Scribble
-            :class="[
-              'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
-          <Scribble
-            :class="[
-              'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
-        </div>
-      </div>
+        class="pause-backdrop absolute inset-0 pointer-events-none"
+      ></div>
     </Transition>
-    <Transition name="zoom">
-      <div
+
+    <Transition name="panel">
+      <section
         v-if="settings.display"
-        class="relative w-[87rem] h-[51rem] rounded-2xl shadow-md p-10 flex flex-col gap-10 bg-from/90 ring-1 ring-white/10"
+        class="pause-window relative w-[99rem] h-[57rem] flex flex-col overflow-hidden"
       >
         <Loading v-if="settings.loading" text="Carregando dados." />
         <template v-else>
-          <div class="flex-1 overflow-hidden relative">
-            <router-view v-slot="{ Component }">
-              <Transition name="fade">
-                <component
-                  :is="Component"
-                  class="absolute top-0 left-0 size-full"
-                />
-              </Transition>
-            </router-view>
+          <div class="absolute top-4 right-4 z-50 flex items-center gap-3">
+            <span class="text-[0.6rem] uppercase tracking-[0.16em] text-white/25">
+              ESC para fechar
+            </span>
+            <button
+              v-tooltip="'Fechar menu'"
+              class="size-9 flex items-center justify-center rounded-md bg-to ring-1 ring-white/10 text-white/35 hover:text-white hover:bg-white/[0.07] transition-colors"
+              @click="settings.close('Close')"
+            >
+              <Close class="size-4" />
+            </button>
           </div>
-          <Container class="mx-auto h-16 min-h-16 px-6 flex items-center gap-5">
-            <MenuLink :icon="Grid" title="Página Inicial" name="Home" />
-            <MenuLink
-              v-if="theme.menus?.premium"
-              :icon="Star"
-              title="Premium"
-              name="Premium"
-            />
-            <MenuLink
-              v-if="theme.menus?.propertys"
-              :icon="Home"
-              title="Propriedades"
-              name="Propertys"
-            />
-            <MenuLink
-              v-if="theme.menus?.store"
-              :icon="Bag"
-              title="Loja"
-              name="Store"
-            />
-            <MenuLink
-              v-if="theme.menus?.furnitures"
-              :icon="Furniture"
-              title="Móveis"
-              name="Furnitures"
-            />
-            <MenuLink
-              v-if="theme.menus?.battlepass"
-              :icon="Battlepass"
-              title="Passe de Batalha"
-              name="Battlepass"
-            />
-            <MenuLink
-              v-if="theme.menus?.boxes"
-              :icon="Box"
-              title="Caixas"
-              name="Boxes"
-            />
-            <MenuLink
-              v-if="theme.menus?.marketplace"
-              :icon="Cart"
-              title="Marketplace"
-              name="Marketplace"
-            />
-            <MenuLink
-              v-if="theme.menus?.ranking"
-              :icon="Trophy"
-              title="Ranking"
-              name="Ranking"
-            />
-            <MenuLink
-              v-if="theme.menus?.statistics"
-              :icon="Chart"
-              title="Estatísticas"
-              name="Statistics"
-            />
-            <MenuLink
-              v-if="theme.menus?.daily"
-              :icon="Gift"
-              title="Recompensa Diária"
-              name="Daily"
-            />
-            <MenuLink
-              v-if="theme.menus?.code"
-              :icon="Barcode"
-              title="Resgatar Código"
-              name="Code"
-            />
-            <MenuLink
-              v-if="theme.menus?.skinweapon"
-              :icon="Kills"
-              title="Skins"
-              as="button"
-              @click="settings.close('Skinweapon')"
-            />
-            <MenuLink
-              v-if="theme.menus?.hud"
-              :icon="Skins"
-              title="Personalizar HUD"
-              as="button"
-              @click="settings.close('Hud')"
-            />
-            <MenuLink
-              v-if="theme.menus?.tutorials"
-              :icon="Tutorials"
-              title="Tutoriais"
-              as="button"
-              @click="settings.close('Tutorials')"
-            />
-            <MenuLink
-              v-if="theme.menus?.map"
-              :icon="Map"
-              title="Mapa"
-              as="button"
-              @click="settings.close('Map')"
-            />
-            <MenuLink
-              v-if="theme.menus?.settings"
-              :icon="Settings"
-              title="Configurações"
-              as="button"
-              @click="settings.close('Settings')"
-            />
-            <MenuLink
-              v-if="theme.menus?.disconnect"
-              :icon="Logout"
-              title="Sair"
-              as="button"
-              @click="settings.close('Disconnect')"
-            />
-          </Container>
+
+          <main class="relative flex-1 min-h-0">
+            <div class="absolute inset-0 px-6 pt-6 pb-3">
+              <div class="relative size-full">
+                <router-view v-slot="{ Component }">
+                  <Transition name="fade">
+                    <component :is="Component" class="absolute inset-0 size-full" />
+                  </Transition>
+                </router-view>
+              </div>
+            </div>
+          </main>
+
+          <footer class="h-[5.25rem] min-h-[5.25rem] flex items-center justify-center px-6 pb-5">
+            <nav class="pause-dock h-14 flex items-stretch px-2">
+              <MenuLink
+                v-for="item in navigation"
+                :key="item.name"
+                :icon="item.icon"
+                :title="item.title"
+                :name="item.name"
+                icon-only
+              />
+              <MenuLink
+                v-for="item in gameMenu.filter((entry) => entry.enabled)"
+                :key="item.action"
+                :icon="item.icon"
+                :title="item.title"
+                as="button"
+                icon-only
+                @click="settings.close(item.action)"
+              />
+              <MenuLink
+                v-if="theme.menus?.disconnect"
+                :icon="Logout"
+                title="Desconectar"
+                as="button"
+                icon-only
+                danger
+                @click="settings.close('Disconnect')"
+              />
+            </nav>
+          </footer>
         </template>
-      </div>
+      </section>
     </Transition>
     <Tooltip />
   </div>

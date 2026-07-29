@@ -141,7 +141,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Marketplace" :icon="Cart">
       <template #append>
         <div class="flex items-center gap-2">
@@ -151,7 +151,7 @@ onMounted(() => {
             />
             <input
               type="text"
-              class="relative z-0 w-full min-w-0 rounded-md placeholder:text-white/50 bg-white/[0.025] ring-1 ring-white/5 text-sm py-2 pl-3 pr-9 transition-colors focus:bg-white/10"
+              class="ui-input relative z-0 w-full min-w-0 text-sm py-2 pl-3 pr-9"
               placeholder="Pesquisar"
               v-model="search"
             />
@@ -159,7 +159,7 @@ onMounted(() => {
           <router-link
             :to="{ name: 'Marketplace' }"
             :class="[
-              'rounded-md py-2 px-8 text-sm flex items-center gap-2 ring-1 transition',
+              'rounded-lg py-2 px-5 text-sm flex items-center gap-2 ring-1 transition',
               theme.grayscale
                 ? 'bg-white text-from ring-white hover:bg-neutral-300 hover:ring-neutral-300'
                 : 'bg-main text-mainText ring-main hover:bg-mainHover hover:ring-mainHover',
@@ -178,25 +178,25 @@ onMounted(() => {
     />
     <div
       v-else
-      class="flex-1 grid grid-cols-7 auto-rows-min gap-2.5 overflow-hidden overflow-y-auto scrollbar-hide"
+      class="market-grid flex-1 grid grid-cols-5 auto-rows-min gap-3 overflow-hidden overflow-y-auto pr-1 scrollbar-hide"
     >
       <Container
         v-for="item in filtered"
         :key="item.Index"
         :class="[
-          'w-full transition p-3 flex flex-col items-center',
+          'market-card h-[16rem] w-full transition p-4 flex flex-col items-center',
           theme.grayscale
             ? 'hover:bg-white/10 hover:ring-white/50'
             : 'hover:bg-main/10 hover:ring-main/50',
         ]"
       >
-        <div class="w-full aspect-[8125/9675] flex flex-col items-center">
-          <p class="truncate text-center pb-3 text-sm">{{ item.Name }}</p>
+        <div class="w-full flex-1 flex flex-col items-center min-h-0">
+          <p class="w-full truncate text-left pb-2 text-sm font-bold">{{ item.Name }}</p>
           <div class="flex-1 w-full relative flex items-center justify-center">
             <img
               :src="itemImage(item.Image)"
               loading="lazy"
-              class="w-9/12 aspect-square relative z-0"
+              class="size-24 object-contain relative z-0"
             />
             <p class="absolute top-0 right-0 text-xs text-white/50 z-10">
               x{{ format(item.Amount) }}
@@ -220,10 +220,10 @@ onMounted(() => {
             </div>
           </div>
         </div>
-        <div class="w-full border-t border-white/5 my-4"></div>
+        <div class="w-full border-t border-white/[0.06] my-3"></div>
         <button
           :class="[
-            'w-full flex items-center justify-center text-center py-2 px-4 rounded tracking-widest bg-white/[0.025] ring-1 ring-white/5 transition cursor-pointer',
+            'w-full flex items-center justify-center text-center py-2 px-4 rounded-lg text-xs font-bold bg-white/[0.025] ring-1 ring-white/5 transition cursor-pointer',
             theme.grayscale
               ? 'hover:bg-white hover:text-black hover:ring-white'
               : 'hover:bg-main hover:text-mainText hover:ring-main',
@@ -257,21 +257,21 @@ onMounted(() => {
           <div class="h-0.5 flex-1 bg-white/5"></div>
         </div>
         <div class="flex flex-col items-stretch gap-4">
-          <Container class="flex items-center gap-4 p-2">
+          <Container class="form-row flex items-center gap-4 p-2">
             <p class="flex-1 truncate pl-4">Quantidade do item</p>
             <input
               type="text"
-              class="w-40 rounded bg-white/[0.025] text-center py-2 px-4"
+              class="ui-input w-40 text-center"
               v-model="amount"
               v-maska="'############'"
               @blur="onBlur"
             />
           </Container>
-          <Container class="flex items-center gap-4 p-2">
+          <Container class="form-row flex items-center gap-4 p-2">
             <p class="flex-1 truncate pl-4">Preço do item</p>
             <input
               type="text"
-              class="w-40 rounded bg-white/[0.025] text-center py-2 px-4"
+              class="ui-input w-40 text-center"
               v-model="price"
               v-maska="`${theme.currency}#########`"
               @blur="onBlur"

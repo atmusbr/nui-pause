@@ -6,9 +6,11 @@ defineProps({ text: { default: "Nada encontrado." } });
 
 <template>
   <div
-    class="size-full flex flex-col items-center justify-center gap-4 text-white/50"
+    class="size-full flex flex-col items-center justify-center gap-4 text-white/45"
   >
-    <NoSignal class="size-10" />
-    <p>{{ text }}</p>
+    <div class="size-14 rounded-2xl bg-white/[0.04] ring-1 ring-white/[0.08] flex items-center justify-center">
+      <NoSignal class="size-7" />
+    </div>
+    <p class="text-sm font-medium">{{ text }}</p>
   </div>
 </template>

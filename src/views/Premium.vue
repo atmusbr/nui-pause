@@ -99,7 +99,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Premium" :icon="Star" gemstone />
     <div class="flex-1 flex items-stretch gap-4 overflow-hidden">
       <Loading v-if="loading" text="Buscando lista de premium." />
@@ -109,41 +109,38 @@ onMounted(() => {
       />
       <Swiper
         v-else
-        class="flex-1 h-full"
-        :slides-per-view="slidesPerView"
+        class="premium-slider flex-1 h-full"
+        :slides-per-view="3.15"
         :space-between="16"
       >
         <SwiperSlide
           v-for="(item, index) in settings.premium"
           :key="index"
-          class="overflow-hidden"
+          class="overflow-hidden !h-full"
         >
           <Container
-            class="w-full h-full flex flex-col items-center gap-4 text-center p-4"
+            class="premium-card w-full h-full flex flex-col items-center gap-3 text-center p-5"
           >
-            <img
-              :src="`./images/premium/${item.Image}.webp`"
-              class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full opacity-30"
-            />
             <div
               v-if="owned[index]"
               :class="[
-                'absolute z-50 rotate-45 translate-x-[19.3%] translate-y-[15%] origin-top-left inset-[0_0_auto_auto] [clip-path:inset(0_-100%)] shadow-[0_0_0_999px]',
+                'absolute z-10 top-4 right-4 rounded-full px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wider',
                 theme.grayscale
-                  ? 'bg-white text-from shadow-white'
-                  : 'bg-main text-mainText shadow-main',
+                  ? 'bg-white text-from'
+                  : 'bg-main text-mainText',
               ]"
             >
               Ativo
             </div>
-            <Container class="relative w-28 h-28 p-2.5">
+            <div class="premium-emblem relative w-24 h-24 p-3">
               <img
-                :src="`./images/premium/${item.Image}.webp`"
-                class="w-full h-full"
+                :src="`./images/premium/${item.Image}.png`"
+                @error="$event.currentTarget.style.display = 'none'"
+                class="size-full object-contain"
               />
-            </Container>
+            </div>
             <div
-              class="relative rounded bg-from/70 py-1 px-4 flex items-center gap-2"
+              class="relative rounded-lg bg-black/20 py-1.5 px-3 flex items-center gap-2"
             >
               <div
                 :class="[
@@ -161,19 +158,18 @@ onMounted(() => {
                 {{ format(item.Price) }}
               </p>
             </div>
-            <p class="relative text-xl font-semibold">{{ item.Name }}</p>
-            <div class="relative w-6 h-1 rounded bg-white/5"></div>
+            <p class="relative text-xl font-bold tracking-tight">{{ item.Name }}</p>
+            <p class="text-sm text-white/45">Benefícios</p>
             <div
               class="relative flex-1 overflow-hidden flex flex-col gap-2 w-full"
             >
-              <p class="text-white/50">Benefícios</p>
               <div
-                class="flex-1 space-y-2 overflow-hidden overflow-y-auto scrollbar-hide"
+                class="flex-1 space-y-1.5 overflow-hidden overflow-y-auto scrollbar-hide pr-1"
               >
                 <Container
                   v-for="(reward, ri) in item.Rewards"
                   :key="ri"
-                  class="w-full py-2 px-4 min-h-max"
+                  class="benefit-row w-full py-2.5 px-3 min-h-max text-left text-xs"
                 >
                   <component
                     :is="rewardIcon(reward.Type)"
@@ -197,7 +193,7 @@ onMounted(() => {
             >
               <div
                 :class="[
-                  'w-full rounded ring-1 transition-colors flex items-center justify-center gap-1 cursor-pointer group',
+                  'action-primary w-full rounded-xl ring-1 transition-colors flex items-center justify-center gap-1 cursor-pointer group',
                   theme.grayscale
                     ? 'text-white bg-white/10 ring-white/10 hover:bg-white hover:text-from'
                     : 'text-main bg-main/10 ring-main/10 hover:bg-main hover:text-mainText',
@@ -229,7 +225,8 @@ onMounted(() => {
       <div v-if="selected" class="flex flex-col items-center text-center gap-4">
         <Container class="w-28 h-28 p-2.5">
           <img
-            :src="`./images/premium/${selected.Image}.webp`"
+            :src="`./images/premium/${selected.Image}.png`"
+            @error="$event.currentTarget.style.display = 'none'"
             class="w-full h-full"
           />
         </Container>

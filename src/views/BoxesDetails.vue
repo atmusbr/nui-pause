@@ -92,14 +92,14 @@ import BoxItem from "@/components/BoxItem.vue";
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Caixas" :icon="Box" gemstone />
     <div
       class="flex-1 flex flex-col items-stretch gap-8 overflow-hidden overflow-y-auto scrollbar-hide"
     >
       <template v-if="box && box.Rewards && box.Rewards.length > 0">
         <div
-          class="mt-1 w-full rounded-md bg-white/[0.025] ring-1 ring-white/5 py-6 relative"
+          class="roulette-surface mt-1 w-full rounded-2xl bg-white/[0.025] ring-1 ring-white/[0.07] py-6 relative"
         >
           <div class="absolute top-0 left-1/2 -translate-x-1/2 h-full">
             <div
@@ -144,7 +144,7 @@ import BoxItem from "@/components/BoxItem.vue";
           </div>
         </div>
         <div class="flex items-center justify-center gap-5">
-          <p>{{ box ? box.Name : "" }}</p>
+          <p class="text-lg font-bold">{{ box ? box.Name : "" }}</p>
           <div
             class="relative rounded bg-from/70 py-1 px-4 flex items-center gap-2"
           >
@@ -169,7 +169,7 @@ import BoxItem from "@/components/BoxItem.vue";
         </div>
         <button
           :class="[
-            'flex items-center py-3 px-8 rounded tracking-widest transition-colors mx-auto disabled:cursor-not-allowed',
+            'action-primary flex items-center py-3 px-8 rounded-xl font-bold transition-colors mx-auto disabled:cursor-not-allowed',
             theme.grayscale
               ? 'bg-white text-from hover:bg-neutral-300 disabled:bg-white/30'
               : 'bg-main text-mainText hover:bg-mainHover disabled:bg-main/30 disabled:text-white/50',
@@ -188,25 +188,12 @@ import BoxItem from "@/components/BoxItem.vue";
               : "Saldo insuficiente"
           }}
         </button>
-        <div class="grid grid-cols-7 gap-2.5">
+        <div class="grid grid-cols-6 gap-3">
           <BoxItem
             v-for="(reward, ri) in box.Rewards"
             :key="`box-item-${ri}`"
             :reward="reward"
           />
-          <Container
-            v-for="(reward, ri) in box.Rewards"
-            :key="ri"
-            class="p-3 flex flex-col items-center gap-4 w-full"
-          >
-            <div class="w-full text-right text-white/50 text-xs">
-              x{{ format(reward.Amount) }}
-            </div>
-            <img :src="itemImage(reward.Image)" class="aspect-square w-9/12" />
-            <Container class="text-center truncate p-2 w-full">
-              {{ reward.Name }}
-            </Container>
-          </Container>
         </div>
       </template>
       <div v-else class="flex-1 flex items-center justify-center text-white/50">

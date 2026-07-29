@@ -35,7 +35,7 @@ onClickOutside(target, () => close(), { ignore: dialogIgnore });
     <Transition name="fade" appear>
       <div
         v-if="show"
-        class="fixed top-0 left-0 w-full h-full flex items-center justify-center z-[9994] bg-default bg-opacity-80"
+        class="fixed top-0 left-0 w-full h-full flex items-center justify-center z-[9994] bg-[#050711]/90"
       ></div>
     </Transition>
     <Transition name="zoom" appear>
@@ -44,11 +44,11 @@ onClickOutside(target, () => close(), { ignore: dialogIgnore });
         class="fixed top-0 left-0 w-full h-full flex items-center justify-center p-8 z-[9995]"
       >
         <div
-          class="bg-from/80 p-7 rounded-2xl shadow-sm flex flex-col w-[35rem] backdrop-blur-sm"
+          class="dialog-panel bg-from p-7 rounded-sm flex flex-col w-[35rem] ring-1 ring-white/10"
           ref="target"
         >
           <div
-            class="overflow-hidden rounded-lg bg-white/[0.025] ring-1 ring-white/5 p-5 px-7 flex items-center justify-between mb-8"
+            class="overflow-hidden rounded-sm border-l-2 border-main/70 bg-white/[0.035] ring-1 ring-white/[0.08] p-5 px-6 flex items-center justify-between mb-8"
           >
             <div class="flex items-center gap-4">
               <component
@@ -69,7 +69,7 @@ onClickOutside(target, () => close(), { ignore: dialogIgnore });
           <div class="w-full flex flex-col items-center text-center mt-8">
             <button
               :class="[
-                'rounded-lg py-3 px-16 flex items-center gap-2 transition-colors',
+                'rounded-sm py-3 px-16 flex items-center gap-2 font-bold transition-colors',
                 theme.grayscale
                   ? 'bg-white text-from hover:bg-neutral-300 disabled:bg-white/50 disabled:hover:bg-white/50'
                   : 'bg-main hover:bg-mainHover text-mainText disabled:bg-main/50 disabled:hover:bg-main/50 disabled:text-mainText/50',

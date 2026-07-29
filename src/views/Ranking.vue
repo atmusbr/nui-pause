@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from "vue";
 import { formatDate } from "@utils/formatDate";
 import PageTitle from "@components/PageTitle.vue";
+import Container from "@components/Container.vue";
 import Loading from "@components/Loading.vue";
 import fetchNui from "@utils/fetchNui";
 import Trophy from "@icons/Trophy.vue";
@@ -46,11 +47,11 @@ onMounted(() => load(direction.value, true));
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Ranking" :icon="Trophy" />
     <Loading v-if="loading" text="Buscando ranking." />
-    <div v-else class="flex-1 flex flex-col overflow-hidden">
-      <div class="flex items-center w-full text-white/50">
+    <Container v-else class="ranking-table flex-1 flex flex-col overflow-hidden p-3">
+      <div class="table-header flex items-center w-full text-white/35 text-xs uppercase tracking-wider">
         <div class="p-3 text-center w-[7.5%] min-w-[7.5%]">Posição</div>
         <div class="p-3 text-left flex-1">Nome</div>
         <div class="p-3 text-center w-[12.5%] min-w-[12.5%]"
@@ -77,15 +78,15 @@ onMounted(() => load(direction.value, true));
           v-for="(player, index) in sorted"
           :key="index"
           :class="[
-            'flex items-center w-full',
+            'ranking-row flex items-center w-full min-h-12',
             index < 3
-              ? 'rounded-md ' +
+              ? 'rounded-lg ' +
                 (0 == index
                   ? 'bg-gold/30'
                   : 1 == index
                     ? 'bg-silver/30'
                     : 'bg-bronze/30')
-              : 'odd:bg-white/5 odd:rounded-md',
+              : '',
           ]"
         >
           <div
@@ -121,6 +122,6 @@ onMounted(() => load(direction.value, true));
           </div>
         </div>
       </div>
-    </div>
+    </Container>
   </div>
 </template>

@@ -92,7 +92,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Marketplace" :icon="Cart">
       <template #append>
         <div class="flex items-center gap-2">
@@ -118,7 +118,7 @@ onMounted(() => {
             />
             <input
               type="text"
-              class="relative z-0 w-full min-w-0 rounded-md placeholder:text-white/50 bg-white/[0.025] ring-1 ring-white/5 text-sm py-2 pl-3 pr-9 transition-colors focus:bg-white/10"
+              class="ui-input relative z-0 w-full min-w-0 text-sm py-2 pl-3 pr-9"
               placeholder="Pesquisar"
               v-model="search"
             />
@@ -126,7 +126,7 @@ onMounted(() => {
           <router-link
             :to="{ name: 'MarketplaceCreate' }"
             :class="[
-              'rounded-md py-2 px-8 text-sm ring-1 transition',
+              'action-primary rounded-lg py-2 px-5 text-sm ring-1 transition',
               theme.grayscale
                 ? 'bg-white text-from ring-white hover:bg-neutral-300 hover:ring-neutral-300'
                 : 'bg-main text-mainText ring-main hover:bg-mainHover hover:ring-mainHover',
@@ -137,7 +137,7 @@ onMounted(() => {
           <router-link
             :to="{ name: 'MarketplaceAnnounce' }"
             :class="[
-              'rounded-md py-2 px-8 text-sm ring-1 transition',
+              'rounded-lg py-2 px-5 text-sm ring-1 transition',
               theme.grayscale
                 ? 'bg-white text-from ring-white hover:bg-neutral-300 hover:ring-neutral-300'
                 : 'bg-main text-mainText ring-main hover:bg-mainHover hover:ring-mainHover',
@@ -152,25 +152,25 @@ onMounted(() => {
     <Empty v-else-if="ads.length <= 0" text="Não há nenhum item anunciado." />
     <div
       v-else
-      class="flex-1 grid grid-cols-7 auto-rows-min gap-2.5 overflow-hidden overflow-y-auto scrollbar-hide"
+      class="market-grid flex-1 grid grid-cols-5 auto-rows-min gap-3 overflow-hidden overflow-y-auto pr-1 scrollbar-hide"
     >
       <Container
         v-for="ad in filtered"
         :key="ad.Index"
         :class="[
-          'w-full transition p-3 flex flex-col items-center',
+          'market-card h-[17rem] w-full transition p-4 flex flex-col items-center',
           theme.grayscale
             ? 'hover:bg-white/10 hover:ring-white/50'
             : 'hover:bg-main/10 hover:ring-main/50',
         ]"
       >
-        <div class="w-full aspect-[8125/9675] flex flex-col items-center">
-          <p class="w-full truncate text-center pb-3 text-sm">{{ ad.Name }}</p>
+        <div class="w-full flex-1 flex flex-col items-center min-h-0">
+          <p class="w-full truncate text-left pb-2 text-sm font-bold">{{ ad.Name }}</p>
           <div class="flex-1 w-full relative flex items-center justify-center">
             <img
               :src="itemImage(ad.Image)"
               loading="lazy"
-              class="w-9/12 aspect-square relative z-0"
+              class="size-24 object-contain relative z-0"
             />
             <p class="absolute top-0 right-0 text-xs text-white/50 z-10">
               x{{ format(ad.Amount) }}
@@ -204,10 +204,10 @@ onMounted(() => {
             {{ theme.currency }}{{ format(ad.Price) }}
           </p>
         </div>
-        <div class="w-full border-t border-white/5 my-4"></div>
+        <div class="w-full border-t border-white/[0.06] my-3"></div>
         <button
           :class="[
-            'w-full flex items-center justify-center text-center py-2 px-4 rounded tracking-widest bg-white/[0.025] ring-1 ring-white/5 transition cursor-pointer disabled:hover:bg-white/[0.025] disabled:hover:ring-white/5 disabled:text-white/50 disabled:hover:text-white/50 disabled:cursor-default',
+            'w-full flex items-center justify-center text-center py-2 px-4 rounded-lg text-xs font-bold bg-white/[0.025] ring-1 ring-white/5 transition cursor-pointer disabled:hover:bg-white/[0.025] disabled:hover:ring-white/5 disabled:text-white/50 disabled:hover:text-white/50 disabled:cursor-default',
             theme.grayscale
               ? 'hover:bg-white hover:text-black hover:ring-white'
               : 'hover:bg-main hover:text-mainText hover:ring-main',

@@ -27,7 +27,7 @@ import { formatNumber as format } from "@utils/formatNumber";
 <template>
   <Container
     :class="[
-      'size-full flex items-center justify-center p-4 relative z-10',
+      'battlepass-reward size-full flex items-center justify-center p-4 relative z-10',
       [
         available
           ? theme.grayscale
@@ -47,7 +47,7 @@ import { formatNumber as format } from "@utils/formatNumber";
   >
     <div
       :class="[
-        'absolute top-4 right-0 bg-from/50 rounded-l py-1 px-2 text-sm',
+        'absolute top-3 right-2 bg-black/20 rounded-md py-1 px-2 text-xs',
         current
           ? theme.grayscale
             ? 'transition-colors group-hover:text-white'
@@ -59,12 +59,13 @@ import { formatNumber as format } from "@utils/formatNumber";
     </div>
     <img
       :src="itemImage(item.Data.Index)"
+      loading="lazy"
       class="w-full h-full object-contain object-center"
     />
     <button
       v-if="ready"
       :class="[
-        'cursor-pointer absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center py-1.5 px-3 rounded text-sm tracking-widest transition-colors',
+        'cursor-pointer absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center py-1.5 px-3 rounded-lg text-xs font-bold transition-colors',
         theme.grayscale
           ? 'bg-white text-from hover:bg-neutral-300'
           : 'bg-main text-mainText hover:bg-mainHover',

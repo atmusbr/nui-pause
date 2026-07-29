@@ -12,7 +12,7 @@ import { formatNumber as format } from "@utils/formatNumber";
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Caixas" :icon="Box" gemstone />
     <Empty
       v-if="settings.boxes.length <= 0"
@@ -20,7 +20,7 @@ import { formatNumber as format } from "@utils/formatNumber";
     />
     <div
       v-else
-      class="flex-1 grid grid-cols-7 auto-rows-min gap-2.5 overflow-hidden overflow-y-auto scrollbar-hide"
+      class="boxes-grid flex-1 grid grid-cols-5 auto-rows-min gap-3 overflow-hidden overflow-y-auto pr-1 scrollbar-hide"
     >
       <router-link
         v-for="(box, index) in settings.boxes"
@@ -29,32 +29,23 @@ import { formatNumber as format } from "@utils/formatNumber";
       >
         <Container
           :class="[
-            'w-full transition group',
+            'box-card h-[14rem] w-full transition group',
             theme.grayscale
               ? 'hover:bg-white/10 hover:ring-white/50'
               : 'hover:bg-main/10 hover:ring-main/50',
           ]"
         >
-          <div class="pt-2 px-2 w-full">
-            <Container
-              :class="[
-                'bg-white/[0.025] text-center truncate p-2.5 text-sm font-semibold transition-colors',
-                theme.grayscale
-                  ? 'group-hover:bg-white/10 group-hover:text-white'
-                  : 'group-hover:bg-main/10 group-hover:text-main',
-              ]"
-            >
-              {{ box.Name }}
-            </Container>
-          </div>
-          <div class="flex flex-col items-center p-4">
+          <div class="flex h-full flex-col items-center justify-between p-4">
+            <div class="w-full">
+              <p class="mt-1 truncate text-sm font-bold">{{ box.Name }}</p>
+            </div>
             <img
-              :src="`./images/boxes/${box.Image}.webp`"
+              :src="`./images/boxes/${box.Image}.png`"
               loading="lazy"
-              class="aspect-square w-9/12"
+              class="size-28 object-contain transition-transform group-hover:scale-105"
             />
             <div
-              class="mt-2 relative rounded bg-from/70 py-1 px-4 flex items-center gap-2"
+              class="relative rounded-lg bg-black/20 py-1.5 px-3 flex items-center gap-2"
             >
               <div
                 :class="[

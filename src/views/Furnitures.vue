@@ -108,16 +108,16 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page catalog-page flex flex-col items-stretch gap-4">
     <PageTitle title="Móveis" :icon="Furniture" gemstone />
-    <div class="flex-1 flex items-stretch gap-4 overflow-hidden">
+    <div class="catalog-layout flex-1 flex items-stretch gap-4 overflow-hidden">
       <Empty
         v-if="settings.filteredFurnitures.length <= 0"
         text="Não há nenhum móvel disponível para compra."
       />
       <template v-else>
         <Container
-          class="w-80 flex flex-col items-center text-center py-8 px-6 overflow-hidden"
+          class="catalog-detail w-[20rem] flex flex-col items-center text-center py-7 px-6 overflow-hidden"
         >
           <template v-if="selected">
             <Container class="size-28 min-h-28 p-2.5">
@@ -204,12 +204,18 @@ onMounted(() => {
           </template>
           <div
             v-else
-            class="w-full h-full flex items-center justify-center text-white/50"
+            class="w-full h-full flex flex-col items-center justify-center text-center text-white/40"
           >
-            Selecione um móvel ao lado
+            <div class="size-16 rounded-2xl bg-main/[0.08] ring-1 ring-main/15 flex items-center justify-center">
+              <Furniture class="size-7 text-main" />
+            </div>
+            <p class="mt-5 font-semibold text-white/70">Escolha um móvel</p>
+            <p class="mt-2 w-48 text-xs leading-relaxed">
+              Selecione uma peça no catálogo para consultar detalhes e comprar.
+            </p>
           </div>
         </Container>
-        <div class="flex-1 flex flex-col items-stretch gap-2">
+        <div class="catalog-browser flex-1 flex flex-col items-stretch gap-3 min-w-0">
           <div
             v-if="settings.furnitures.categories.length > 0"
             class="flex items-center flex-wrap gap-2"
@@ -218,7 +224,7 @@ onMounted(() => {
               v-for="(category, ci) in settings.furnitures.categories"
               :key="ci"
               :class="[
-                'py-2 px-4 cursor-pointer transition',
+                'filter-chip py-2 px-4 cursor-pointer transition',
                 settings.furnitures.activeCategory == category
                   ? theme.grayscale
                     ? '!bg-white/30 !ring-white/50'
@@ -238,13 +244,13 @@ onMounted(() => {
           />
           <div
             v-else
-            class="flex-1 overflow-hidden overflow-y-auto grid grid-cols-7 auto-rows-min gap-2.5 scrollbar-hide"
+            class="catalog-grid flex-1 overflow-hidden overflow-y-auto grid grid-cols-5 auto-rows-min gap-3 pr-1 scrollbar-hide"
           >
             <Container
               v-for="item in settings.filteredFurnitures"
               :key="item.Key"
               :class="[
-                'aspect-square flex items-center justify-center relative cursor-pointer transition',
+                'catalog-card h-[10.5rem] flex items-center justify-center relative cursor-pointer transition',
                 item == selected
                   ? theme.grayscale
                     ? '!bg-white/30 !ring-white/50'
@@ -273,10 +279,13 @@ onMounted(() => {
               <img
                 :src="itemImage(item.Index)"
                 loading="lazy"
-                class="relative z-0 w-20 h-20 mb-2"
+                class="relative z-0 w-16 h-16 mb-5 object-contain"
               />
+              <p class="absolute inset-x-3 bottom-8 truncate text-center text-xs font-semibold text-white/70">
+                {{ item.Name }}
+              </p>
               <div
-                class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center justify-center gap-2"
+                class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center justify-center gap-2 whitespace-nowrap"
               >
                 <div
                   :class="[

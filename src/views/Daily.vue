@@ -55,18 +55,18 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Recompensa Diária" :icon="Gift" />
     <Loading v-if="loading" text="Buscando recompensas." />
     <div
       v-else
-      class="flex-1 grid grid-cols-7 auto-rows-min gap-2.5 overflow-hidden overflow-y-auto scrollbar-hide"
+      class="daily-grid flex-1 grid grid-cols-5 auto-rows-min gap-3 overflow-hidden overflow-y-auto pr-1 scrollbar-hide"
     >
       <Container
         v-for="day in settings.daily"
         :key="day"
         :class="[
-          'relative w-full aspect-[3/4] py-2 px-2 transition group flex flex-col items-stretch',
+          'daily-card relative w-full h-[16rem] p-4 transition group flex flex-col items-stretch',
           day <= current
             ? 'opacity-50'
             : day > (canRescue ? current + 1 : current)
@@ -84,7 +84,7 @@ onMounted(() => {
         </div>
         <Container
           :class="[
-            'bg-white/[0.025] text-center truncate p-2.5 text-sm font-semibold transition-colors',
+            'bg-transparent !ring-0 text-left truncate p-0 text-sm font-bold transition-colors',
             day <= current || day > (canRescue ? current + 1 : current)
               ? ''
               : theme.grayscale
@@ -96,13 +96,13 @@ onMounted(() => {
         </Container>
         <div class="flex-1 flex items-center justify-center">
           <img
-            :src="`./images/daily${day <= current ? 'rescued' : ''}.webp`"
-            class="size-20"
+            :src="`./images/daily${day <= current ? 'rescued' : ''}.png`"
+            class="size-24 object-contain"
           />
         </div>
         <button
           :class="[
-            'flex items-center justify-center py-2 px-4 rounded tracking-widest bg-white/[0.025] ring-1 ring-white/5 transition',
+            'flex items-center justify-center py-2.5 px-4 rounded-lg text-xs font-bold bg-white/[0.025] ring-1 ring-white/5 transition',
             day <= current || day > (canRescue ? current + 1 : current)
               ? 'cursor-default'
               : 'cursor-pointer ' +

@@ -41,23 +41,23 @@ import { formatNumber as format } from "@utils/formatNumber";
 </script>
 
 <template>
-  <Container class="p-5 flex items-center gap-5">
+  <Container class="experience-card p-3 flex items-center gap-3">
     <div class="relative">
-      <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
+      <svg class="w-9 h-9 -rotate-90" viewBox="0 0 44 44">
         <circle
           class="stroke-white/5"
           :r="radius"
           :cx="22"
           :cy="22"
           fill="transparent"
-          :stroke-width="3"
+          :stroke-width="2.5"
         />
         <circle
           :r="radius"
           :cx="22"
           :cy="22"
           fill="transparent"
-          :stroke-width="3"
+          :stroke-width="2.5"
           :stroke-dasharray="circumference"
           :stroke-dashoffset="circumference * ((100 - percent) / 100)"
           :class="[
@@ -66,18 +66,16 @@ import { formatNumber as format } from "@utils/formatNumber";
           ]"
         />
       </svg>
-      <p
-        class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 font-semibold"
-      >
+      <p class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 text-xs font-bold">
         {{ level.current[0] }}
       </p>
     </div>
     <div class="flex-1 overflow-hidden space-y-1">
-      <div class="flex items-end justify-between gap-3 text-sm">
-        <p class="font-semibold truncate">{{ title }}</p>
-        <p class="text-white/20 whitespace-nowrap">{{ format(xp) }} XP</p>
+      <div class="flex items-end justify-between gap-3 text-xs">
+        <p class="font-semibold truncate text-white/80">{{ title }}</p>
+        <p class="text-white/30 whitespace-nowrap">{{ format(xp) }} XP</p>
       </div>
-      <div class="rounded h-1.5 w-full bg-white/5 overflow-hidden">
+      <div class="rounded-full h-1 w-full bg-white/[0.06] overflow-hidden">
         <div
           :class="['h-full rounded', theme.grayscale ? 'bg-white' : 'bg-main']"
           :style="{ width: `${percent}%` }"

@@ -40,7 +40,7 @@ const onMove = (e) => settings.updateTooltipPosition(e);
 <template>
   <Container
     v-if="item"
-    class="flex w-full flex-col items-center gap-4 p-3"
+    class="box-reward flex w-full flex-col items-center gap-3 p-3"
     @mouseenter="onEnter"
     @mouseleave="onLeave"
     @mousemove="onMove"
@@ -57,8 +57,8 @@ const onMove = (e) => settings.updateTooltipPosition(e);
       ]"
     />
 
-    <Container class="w-full truncate p-2 text-center">
+    <div class="w-full truncate text-center text-xs font-semibold text-white/65">
       {{ item.Data.Name }}
-    </Container>
+    </div>
   </Container>
 </template>

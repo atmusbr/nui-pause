@@ -37,7 +37,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Estatísticas" :icon="Chart" />
     <Loading v-if="loading" text="Buscando estatísticas." />
     <Empty
@@ -59,8 +59,8 @@ onMounted(() => {
         </div>
         <p class="relative z-10 text-sm text-white/80" v-html="message"></p>
       </Container>
-      <div class="w-full grid grid-cols-2 gap-6 mb-6">
-        <Container class="flex items-center gap-4 p-4">
+      <div class="w-full grid grid-cols-2 gap-4 mb-4">
+        <Container class="stat-card flex items-center gap-4 p-5">
           <div
             class="size-14 min-w-14 flex items-center justify-center rounded-md text-green-500 bg-green-500/20"
           >
@@ -71,7 +71,7 @@ onMounted(() => {
             <p class="text-white/50">Abates</p>
           </div>
         </Container>
-        <Container class="flex items-center gap-4 p-4">
+        <Container class="stat-card flex items-center gap-4 p-5">
           <div
             class="size-14 min-w-14 flex items-center justify-center rounded-md text-red-500 bg-red-500/20"
           >
@@ -83,7 +83,7 @@ onMounted(() => {
           </div>
         </Container>
       </div>
-      <div class="flex items-center w-full text-white/50">
+      <div class="table-header flex items-center w-full text-white/35 text-xs uppercase tracking-wider">
         <div
           class="py-3 pr-3 text-left flex-1 text-white flex items-center gap-2"
         >
@@ -104,7 +104,7 @@ onMounted(() => {
         <div
           v-for="(log, index) in logs"
           :key="index"
-          class="flex items-center w-full group"
+          class="stat-log-row flex items-center w-full group"
         >
           <div
             :class="[
@@ -124,7 +124,7 @@ onMounted(() => {
             />
           </div>
           <div
-            class="p-3 ml-3 text-left flex-1 truncate text-white/50 group-odd:bg-white/5 group-odd:rounded-l-md"
+            class="p-3 ml-3 text-left flex-1 truncate text-white/50"
           >
             Você
             {{
@@ -148,12 +148,12 @@ onMounted(() => {
             >
           </div>
           <div
-            class="p-3 text-center w-[20%] min-w-[20%] truncate group-odd:bg-white/5"
+            class="p-3 text-center w-[20%] min-w-[20%] truncate"
           >
             {{ log.Weapon }}
           </div>
           <div
-            class="p-3 text-center w-[16%] min-w-[16%] truncate group-odd:bg-white/5 group-odd:rounded-r-md"
+            class="p-3 text-center w-[16%] min-w-[16%] truncate"
           >
             {{ formatDate(log.Date) }}
           </div>

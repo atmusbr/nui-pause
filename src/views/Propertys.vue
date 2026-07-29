@@ -86,7 +86,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Propriedades" :icon="Home" gemstone />
     <div class="flex-1 overflow-hidden">
       <Loading v-if="loading" text="Buscando lista de propriedades." />
@@ -95,22 +95,18 @@ onMounted(() => {
         text="Não há nenhuma propriedade disponível."
       />
       <div v-else class="h-full flex items-stretch gap-4">
-        <div class="w-96 min-w-96">
+        <div class="w-[26rem] min-w-[26rem]">
           <Container
             :class="
               selected
-                ? 'relative size-full flex flex-col items-center gap-4 text-center overflow-hidden'
+                ? 'property-detail relative size-full flex flex-col items-center gap-4 text-center overflow-hidden'
                 : 'size-full flex items-center justify-center text-white/50'
             "
           >
             <template v-if="selected">
               <img
-                :src="`./images/propertys/${selected.Image}.webp`"
-                class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full opacity-30"
-              />
-              <img
-                :src="`./images/propertys/${selected.Image}.webp`"
-                class="w-full object-cover object-center aspect-video gradient-mask-b-50 -mb-20"
+                :src="`./images/propertys/${selected.Image}.png`"
+                class="w-full h-48 object-cover object-center"
               />
               <button
                 v-tooltip="`Marcar rota para ${selected.Name}`"
@@ -125,13 +121,13 @@ onMounted(() => {
                 <Pin class="size-5" />
               </button>
               <div
-                class="relative flex-1 w-full flex flex-col items-center gap-4 p-4 overflow-hidden"
+                class="relative flex-1 w-full flex flex-col items-center gap-3 p-5 overflow-hidden"
               >
                 <p class="relative text-xl font-semibold">{{
                   selected.Name
                 }}</p>
                 <div
-                  class="relative rounded bg-from/70 py-1 px-4 flex items-center gap-2"
+                  class="relative rounded-lg bg-black/20 py-1.5 px-3 flex items-center gap-2"
                 >
                   <div
                     :class="[
@@ -199,7 +195,17 @@ onMounted(() => {
                 </div>
               </div>
             </template>
-            <template v-else> Selecione uma propriedade ao lado </template>
+            <template v-else>
+              <div class="flex flex-col items-center justify-center text-center text-white/40">
+                <div class="size-16 rounded-2xl bg-main/[0.08] ring-1 ring-main/15 flex items-center justify-center">
+                  <Home class="size-7 text-main" />
+                </div>
+                <p class="mt-5 font-semibold text-white/70">Escolha uma propriedade</p>
+                <p class="mt-2 w-56 text-xs leading-relaxed">
+                  Selecione uma opção para consultar benefícios, localização e valores.
+                </p>
+              </div>
+            </template>
           </Container>
         </div>
         <div class="flex-1 flex flex-col gap-4">
@@ -208,7 +214,7 @@ onMounted(() => {
               v-for="(category, ci) in settings.propertys.categories"
               :key="ci"
               :class="[
-                'py-2 px-4 cursor-pointer transition',
+                  'filter-chip py-2 px-4 cursor-pointer transition',
                 settings.propertys.activeCategory == category
                   ? theme.grayscale
                     ? '!bg-white/30 !ring-white/50'
@@ -225,7 +231,7 @@ onMounted(() => {
           <div
             :class="[
               'flex-1 overflow-hidden overflow-y-auto scrollbar-hide',
-              filtered.length > 0 ? 'grid grid-cols-3 gap-4 auto-rows-min' : '',
+              filtered.length > 0 ? 'grid grid-cols-2 gap-4 auto-rows-min pr-1' : '',
             ]"
           >
             <Empty
@@ -237,7 +243,7 @@ onMounted(() => {
                 v-for="prop in filtered"
                 :key="prop.Index"
                 :class="[
-                  'cursor-pointer relative size-full flex flex-col items-center gap-4 text-center overflow-hidden transition',
+                  'property-card cursor-pointer relative h-[15rem] flex flex-col items-center text-center overflow-hidden transition',
                   selectedIndex === prop.Index
                     ? '!ring-main'
                     : theme.grayscale
@@ -247,19 +253,16 @@ onMounted(() => {
                 @click="selectedIndex = prop.Index"
               >
                 <img
-                  :src="`./images/propertys/${prop.Image}.webp`"
-                  class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full opacity-30"
-                />
-                <img
-                  :src="`./images/propertys/${prop.Image}.webp`"
-                  class="w-full object-cover object-center aspect-video gradient-mask-b-50 -mb-20"
+                  :src="`./images/propertys/${prop.Image}.png`"
+                  loading="lazy"
+                  class="w-full h-36 object-cover object-center"
                 />
                 <div
-                  class="relative flex-1 w-full flex flex-col items-center gap-4 p-4 overflow-hidden"
+                  class="property-card-footer relative flex-1 w-full flex items-center justify-between gap-3 p-4 overflow-hidden"
                 >
-                  <p class="relative text-xl font-semibold">{{ prop.Name }}</p>
+                  <p class="relative font-bold text-left truncate">{{ prop.Name }}</p>
                   <div
-                    class="relative rounded bg-from/70 py-1 px-4 flex items-center gap-2"
+                    class="relative rounded-lg bg-black/20 py-1.5 px-3 flex items-center gap-2 whitespace-nowrap"
                   >
                     <div
                       :class="[
@@ -297,7 +300,7 @@ onMounted(() => {
     >
       <div v-if="selected" class="flex flex-col items-center text-center gap-6">
         <img
-          :src="`./images/propertys/${selected.Image}.webp`"
+          :src="`./images/propertys/${selected.Image}.png`"
           class="w-full aspect-video object-cover object-center rounded-t gradient-mask-b-50 -mb-20"
         />
         <div class="flex-1 flex flex-col items-center gap-4">

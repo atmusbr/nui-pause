@@ -88,6 +88,861 @@ body,
 body {
   font-weight: 300;
   color: rgb(255 255 255);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+.pause-backdrop {
+  background:
+    radial-gradient(circle at 18% 14%, rgb(var(--main) / 0.18), transparent 32%),
+    radial-gradient(circle at 86% 82%, rgb(var(--main) / 0.12), transparent 28%),
+    rgb(2 3 12 / 0.84);
+}
+
+.pause-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+}
+
+.pause-shell {
+  background:
+    linear-gradient(110deg, rgb(var(--from)) 0%, rgb(var(--to)) 100%);
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 0.48);
+}
+
+.pause-sidebar {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 32%),
+    rgb(0 0 0 / 0.16);
+  border-right: 1px solid rgb(255 255 255 / 0.065);
+}
+
+.pause-profile,
+.ui-surface {
+  background-image: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.025),
+    transparent 55%
+  );
+}
+
+.ui-surface {
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.025);
+}
+
+.page-title {
+  background:
+    linear-gradient(90deg, rgb(var(--main) / 0.075), transparent 40%),
+    rgb(255 255 255 / 0.025);
+}
+
+.dialog-panel {
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.5);
+  border-left: 2px solid rgb(var(--main) / 0.75);
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%);
+}
+
+.content-page {
+  color: rgb(255 255 255 / 0.82);
+}
+
+.content-page .ui-surface {
+  background-color: rgb(255 255 255 / 0.028);
+  border: 1px solid rgb(255 255 255 / 0.045);
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 0.025),
+    0 0.75rem 2rem rgb(0 0 0 / 0.08);
+}
+
+.section-eyebrow {
+  color: rgb(var(--main));
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin-top: 0.35rem;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.mini-control {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 0.625rem;
+  background: rgb(255 255 255 / 0.035);
+  color: rgb(255 255 255 / 0.4);
+  transition:
+    color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.mini-control:hover {
+  background: rgb(255 255 255 / 0.07);
+  color: rgb(255 255 255 / 0.9);
+}
+
+.home-profile-card {
+  background:
+    radial-gradient(circle at 92% 15%, rgb(var(--main) / 0.15), transparent 34%),
+    linear-gradient(130deg, rgb(var(--main) / 0.07), transparent 52%),
+    rgb(255 255 255 / 0.03) !important;
+}
+
+.home-stat {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.055);
+  border-radius: 0.75rem;
+  background: rgb(0 0 0 / 0.13);
+}
+
+.home-stat-label {
+  color: rgb(255 255 255 / 0.3);
+  font-size: 0.625rem;
+  line-height: 1;
+}
+
+.home-stat-value {
+  margin-top: 0.35rem;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.home-sale-card {
+  background:
+    linear-gradient(140deg, rgb(var(--main) / 0.07), transparent 55%),
+    rgb(255 255 255 / 0.025) !important;
+}
+
+.recent-item {
+  position: relative;
+  display: flex;
+  height: 4.5rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.05);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.025);
+}
+
+.recent-item-name {
+  position: absolute;
+  inset: auto 0 0;
+  overflow: hidden;
+  padding: 0.35rem 0.25rem;
+  background: rgb(var(--from) / 0.96);
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.55rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  transform: translateY(100%);
+  transition: transform 0.14s ease;
+  white-space: nowrap;
+}
+
+.recent-item:hover .recent-item-name {
+  transform: translateY(0);
+}
+
+.home-box-card {
+  background:
+    radial-gradient(circle at 15% 50%, rgb(var(--main) / 0.1), transparent 42%),
+    rgb(255 255 255 / 0.025) !important;
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.home-box-card:hover {
+  border-color: rgb(var(--main) / 0.28) !important;
+}
+
+.experience-card {
+  background: rgb(255 255 255 / 0.022) !important;
+  box-shadow: none !important;
+}
+
+.experience-card:hover {
+  background: rgb(255 255 255 / 0.04) !important;
+}
+
+.form-row {
+  display: flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.025);
+}
+
+.ui-input {
+  min-height: 2.25rem;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 0.625rem;
+  background: rgb(0 0 0 / 0.18);
+  padding: 0.5rem 0.75rem;
+  color: rgb(255 255 255 / 0.85);
+  transition: border-color 0.14s ease;
+}
+
+.ui-input:focus {
+  border-color: rgb(var(--main) / 0.55);
+}
+
+.toggle-control {
+  display: flex;
+  width: 2.75rem;
+  height: 1.5rem;
+  align-items: center;
+  padding: 0.2rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  transition: background-color 0.14s ease;
+}
+
+.toggle-control span {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
+  transition:
+    transform 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.toggle-control.active {
+  background: rgb(var(--main) / 0.35);
+}
+
+.toggle-control.active span {
+  background: rgb(var(--mainText));
+  transform: translateX(1.25rem);
+}
+
+.catalog-detail {
+  background:
+    radial-gradient(circle at 50% 18%, rgb(var(--main) / 0.1), transparent 27%),
+    rgb(255 255 255 / 0.025) !important;
+}
+
+.catalog-browser {
+  padding: 0.15rem;
+}
+
+.filter-chip {
+  border-radius: 0.65rem !important;
+  background: rgb(255 255 255 / 0.025) !important;
+  box-shadow: none !important;
+  color: rgb(255 255 255 / 0.4);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.filter-chip:hover {
+  background: rgb(255 255 255 / 0.05) !important;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.catalog-card {
+  border-radius: 0.9rem !important;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.025), transparent),
+    rgb(255 255 255 / 0.018) !important;
+  box-shadow: none !important;
+}
+
+.catalog-card:hover {
+  border-color: rgb(var(--main) / 0.28) !important;
+  background: rgb(var(--main) / 0.05) !important;
+  transform: translateY(-1px);
+}
+
+.premium-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 5%, rgb(var(--main) / 0.11), transparent 28%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.035), transparent 38%),
+    rgb(255 255 255 / 0.02) !important;
+}
+
+.premium-emblem {
+  border: 1px solid rgb(var(--main) / 0.16);
+  border-radius: 1.25rem;
+  background: rgb(var(--main) / 0.065);
+}
+
+.benefit-row {
+  border-radius: 0.65rem !important;
+  background: rgb(255 255 255 / 0.022) !important;
+  box-shadow: none !important;
+  color: rgb(255 255 255 / 0.5);
+}
+
+.action-primary {
+  min-height: 2.75rem;
+  letter-spacing: 0.02em;
+}
+
+.property-detail {
+  background: rgb(255 255 255 / 0.02) !important;
+}
+
+.property-detail > img {
+  mask-image: linear-gradient(to bottom, black 65%, transparent);
+}
+
+.property-card {
+  background: rgb(255 255 255 / 0.02) !important;
+  box-shadow: none !important;
+}
+
+.property-card > img {
+  transition: transform 0.18s ease;
+}
+
+.property-card:hover > img {
+  transform: scale(1.025);
+}
+
+.property-card-footer {
+  margin-top: -1.5rem;
+  background: linear-gradient(to bottom, transparent, rgb(var(--from)) 38%);
+}
+
+.box-card {
+  background:
+    radial-gradient(circle at 50% 58%, rgb(var(--main) / 0.09), transparent 34%),
+    rgb(255 255 255 / 0.02) !important;
+  box-shadow: none !important;
+}
+
+.box-card:hover {
+  border-color: rgb(var(--main) / 0.3) !important;
+}
+
+.roulette-surface {
+  background:
+    linear-gradient(90deg, rgb(var(--from)), transparent 15% 85%, rgb(var(--from))),
+    rgb(255 255 255 / 0.025) !important;
+}
+
+.market-card {
+  background:
+    radial-gradient(circle at 50% 42%, rgb(var(--main) / 0.07), transparent 34%),
+    rgb(255 255 255 / 0.02) !important;
+  box-shadow: none !important;
+}
+
+.market-card:hover {
+  border-color: rgb(var(--main) / 0.28) !important;
+}
+
+.daily-card {
+  background:
+    radial-gradient(circle at 50% 48%, rgb(var(--main) / 0.1), transparent 32%),
+    rgb(255 255 255 / 0.02) !important;
+  box-shadow: none !important;
+}
+
+.daily-card:hover {
+  border-color: rgb(var(--main) / 0.28) !important;
+}
+
+.code-panel {
+  background:
+    radial-gradient(circle at 50% 40%, rgb(var(--main) / 0.11), transparent 24%),
+    rgb(255 255 255 / 0.02) !important;
+}
+
+.table-header {
+  min-height: 2.75rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.055);
+}
+
+.ranking-row,
+.stat-log-row {
+  border-bottom: 1px solid rgb(255 255 255 / 0.04);
+  color: rgb(255 255 255 / 0.58);
+  transition: background-color 0.12s ease;
+}
+
+.ranking-row:hover,
+.stat-log-row:hover {
+  background: rgb(255 255 255 / 0.025);
+}
+
+.stat-card {
+  background:
+    linear-gradient(110deg, rgb(255 255 255 / 0.035), transparent),
+    rgb(255 255 255 / 0.02) !important;
+}
+
+.battlepass-reward,
+.box-reward {
+  background:
+    radial-gradient(circle at 50% 52%, rgb(var(--main) / 0.075), transparent 36%),
+    rgb(255 255 255 / 0.018) !important;
+  box-shadow: none !important;
+}
+
+.box-reward:hover {
+  border-color: rgb(var(--main) / 0.25) !important;
+}
+
+/* Linguagem NUI: superfícies estáticas, recortes angulares e leitura de HUD. */
+.pause-shell {
+  border-radius: 0.65rem !important;
+}
+
+.content-page .ui-surface {
+  border-radius: 0.3rem !important;
+  background-image:
+    linear-gradient(135deg, rgb(255 255 255 / 0.028), transparent 42%),
+    linear-gradient(90deg, rgb(var(--main) / 0.035), transparent 22%) !important;
+}
+
+.content-page > .page-title {
+  border-left: 2px solid rgb(var(--main) / 0.9);
+  clip-path: polygon(0 0, calc(100% - 0.8rem) 0, 100% 0.8rem, 100% 100%, 0 100%);
+}
+
+.content-page > .page-title::after {
+  content: "";
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.35rem;
+  width: 1.75rem;
+  height: 1px;
+  background: rgb(var(--main) / 0.45);
+}
+
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 1.25rem;
+  height: 2px;
+  background: rgb(var(--main));
+}
+
+.section-title {
+  font-size: 0.9rem;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.home-profile-card {
+  border-left: 2px solid rgb(var(--main) / 0.75) !important;
+  background:
+    linear-gradient(115deg, rgb(var(--main) / 0.12), transparent 48%),
+    repeating-linear-gradient(135deg, transparent 0 2.5rem, rgb(255 255 255 / 0.012) 2.5rem 2.55rem),
+    rgb(255 255 255 / 0.02) !important;
+  clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 1rem, 100% 100%, 0 100%);
+}
+
+.home-stat {
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0;
+  background: transparent;
+}
+
+.home-stat:first-child {
+  border-left-color: rgb(var(--main) / 0.7);
+}
+
+.home-sale-card {
+  border-right: 2px solid rgb(var(--main) / 0.5) !important;
+  background:
+    linear-gradient(245deg, rgb(var(--main) / 0.1), transparent 48%),
+    rgb(255 255 255 / 0.018) !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0.8rem 100%, 0 calc(100% - 0.8rem));
+}
+
+.mini-control,
+.filter-chip,
+.ui-input,
+.action-primary {
+  border-radius: 0.2rem !important;
+}
+
+.recent-item,
+.catalog-card,
+.market-card,
+.daily-card,
+.premium-card,
+.property-card,
+.box-card,
+.experience-card,
+.battlepass-reward,
+.box-reward,
+.stat-card {
+  border-radius: 0.25rem !important;
+}
+
+.catalog-card,
+.market-card,
+.daily-card,
+.box-card {
+  clip-path: polygon(0 0, calc(100% - 0.65rem) 0, 100% 0.65rem, 100% 100%, 0 100%);
+}
+
+.catalog-card:hover,
+.market-card:hover,
+.daily-card:hover,
+.box-card:hover {
+  border-left-color: rgb(var(--main) / 0.9) !important;
+}
+
+.premium-card {
+  border-top: 2px solid rgb(var(--main) / 0.42) !important;
+  clip-path: polygon(0 0, calc(100% - 0.8rem) 0, 100% 0.8rem, 100% 100%, 0 100%);
+}
+
+.property-card {
+  border-bottom: 2px solid rgb(var(--main) / 0.35) !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.7rem), calc(100% - 0.7rem) 100%, 0 100%);
+}
+
+.home-box-card {
+  border-bottom: 2px solid rgb(var(--main) / 0.38) !important;
+  border-radius: 0.25rem !important;
+  clip-path: polygon(0 0, calc(100% - 0.8rem) 0, 100% 0.8rem, 100% 100%, 0 100%);
+}
+
+.ranking-row,
+.stat-log-row {
+  border-left: 2px solid transparent;
+}
+
+.ranking-row:hover,
+.stat-log-row:hover {
+  border-left-color: rgb(var(--main) / 0.7);
+}
+
+.pause-sidebar nav a,
+.pause-sidebar nav button {
+  border-radius: 0.15rem !important;
+}
+
+.pause-sidebar nav a.router-link-active {
+  clip-path: polygon(0 0, calc(100% - 0.45rem) 0, 100% 0.45rem, 100% 100%, 0 100%);
+}
+
+.pause-menu {
+  background:
+    linear-gradient(
+      to bottom,
+      rgb(var(--from) / 0.94) 0 6.5rem,
+      rgb(var(--from) / 0.68) 6.5rem calc(100% - 4.25rem),
+      rgb(var(--from) / 0.94) calc(100% - 4.25rem)
+    );
+  border-top: 1px solid rgb(var(--main) / 0.4);
+  border-bottom: 1px solid rgb(var(--main) / 0.22);
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 0.32);
+}
+
+.pause-menu::before,
+.pause-menu::after {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.pause-menu::before {
+  inset: 6.5rem 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(var(--main) / 0.55), rgb(255 255 255 / 0.05) 28%, transparent);
+}
+
+.pause-menu::after {
+  right: 0;
+  bottom: 4.25rem;
+  width: 18rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--main) / 0.4));
+}
+
+.pause-menu-header,
+.pause-menu-footer {
+  background: rgb(0 0 0 / 0.16);
+}
+
+.pause-menu-footer {
+  border-top: 1px solid rgb(255 255 255 / 0.055);
+}
+
+.pause-tab {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  ring: 0 !important;
+}
+
+.pause-tab:hover {
+  background: rgb(255 255 255 / 0.025) !important;
+}
+
+.pause-tab.router-link-active {
+  color: rgb(var(--main)) !important;
+}
+
+.home-page .ui-surface {
+  border-color: rgb(255 255 255 / 0.035) !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.home-page .home-profile-card {
+  border-width: 0 0 0 2px !important;
+  border-color: rgb(var(--main) / 0.75) !important;
+  background:
+    linear-gradient(110deg, rgb(var(--main) / 0.08), transparent 52%) !important;
+}
+
+.home-page .home-sale-card {
+  border-width: 0 2px 0 0 !important;
+  border-color: rgb(var(--main) / 0.5) !important;
+  background:
+    linear-gradient(245deg, rgb(var(--main) / 0.07), transparent 52%) !important;
+}
+
+.home-page .home-box-card {
+  border-width: 0 0 1px !important;
+  border-color: rgb(var(--main) / 0.42) !important;
+}
+
+.home-page .experience-card {
+  border-width: 0 0 1px !important;
+  border-color: rgb(255 255 255 / 0.045) !important;
+}
+
+.pause-window {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 1rem;
+  background:
+    linear-gradient(135deg, rgb(var(--from)) 0%, rgb(var(--to)) 100%);
+  box-shadow: 0 2rem 6rem rgb(0 0 0 / 0.55);
+}
+
+.pause-window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, rgb(var(--main) / 0.05), transparent 24%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.018), transparent 18%);
+}
+
+.pause-dock {
+  border: 1px solid rgb(255 255 255 / 0.085);
+  border-radius: 0.6rem;
+  background: rgb(var(--to));
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+}
+
+.dock-item {
+  border-radius: 0.35rem !important;
+}
+
+.dock-item:hover {
+  background: rgb(255 255 255 / 0.055) !important;
+}
+
+.dock-item.router-link-active {
+  background: rgb(var(--main) / 0.12) !important;
+  color: rgb(var(--main)) !important;
+}
+
+.pause-window .content-page .ui-surface {
+  border-color: rgb(255 255 255 / 0.07) !important;
+  background:
+    linear-gradient(145deg, rgb(var(--to)) 0%, rgb(var(--from)) 100%) !important;
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.025) !important;
+}
+
+.pause-window .home-page .home-profile-card {
+  background:
+    linear-gradient(110deg, rgb(var(--main) / 0.12), rgb(var(--to)) 52%) !important;
+}
+
+.pause-window .home-page .home-sale-card {
+  background:
+    linear-gradient(245deg, rgb(var(--main) / 0.1), rgb(var(--to)) 52%) !important;
+}
+
+.pause-window .home-page .home-box-card,
+.pause-window .home-page .experience-card {
+  background: rgb(var(--to)) !important;
+}
+
+.pause-window .recent-item,
+.pause-window .home-stat,
+.pause-window .ui-input,
+.pause-window .filter-chip {
+  background-color: rgb(var(--to)) !important;
+}
+
+/* Visual final: simples, sólido e próximo da linguagem original. */
+.content-page .ui-surface,
+.content-page .page-title,
+.catalog-card,
+.market-card,
+.daily-card,
+.premium-card,
+.property-card,
+.box-card,
+.home-box-card,
+.experience-card,
+.battlepass-reward,
+.box-reward,
+.stat-card,
+.dialog-panel {
+  clip-path: none !important;
+}
+
+.pause-window .content-page .ui-surface {
+  border: 1px solid rgb(255 255 255 / 0.075) !important;
+  border-radius: 0.55rem !important;
+  background: rgb(var(--to)) !important;
+  box-shadow: none !important;
+}
+
+.content-page > .page-title {
+  border-left: 0 !important;
+  background: rgb(var(--to)) !important;
+}
+
+.content-page > .page-title::after {
+  display: none;
+}
+
+.section-eyebrow {
+  display: block;
+  color: rgb(255 255 255 / 0.42);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.section-eyebrow::before {
+  display: none;
+}
+
+.section-title {
+  margin-top: 0;
+  color: rgb(255 255 255 / 0.88);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pause-window .home-profile-card,
+.pause-window .home-sale-card,
+.pause-window .home-box-card,
+.pause-window .home-page .experience-card {
+  border: 1px solid rgb(255 255 255 / 0.075) !important;
+  border-radius: 0.55rem !important;
+  background: rgb(var(--to)) !important;
+}
+
+.home-stat {
+  padding: 0.55rem 0.75rem;
+  border: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.08);
+  background: transparent !important;
+}
+
+.home-stat:first-child {
+  border-left-color: rgb(255 255 255 / 0.08);
+}
+
+.catalog-card,
+.market-card,
+.daily-card,
+.box-card,
+.premium-card,
+.property-card,
+.battlepass-reward,
+.box-reward {
+  border-radius: 0.5rem !important;
+  background: rgb(var(--to)) !important;
+}
+
+.catalog-card:hover,
+.market-card:hover,
+.daily-card:hover,
+.box-card:hover,
+.property-card:hover {
+  border-color: rgb(var(--main) / 0.45) !important;
+  transform: none;
+}
+
+.filter-chip,
+.mini-control,
+.ui-input,
+.action-primary {
+  border-radius: 0.4rem !important;
+}
+
+.premium-emblem {
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.035);
+}
+
+.recent-item {
+  border-radius: 0.45rem !important;
+  background: rgb(var(--from)) !important;
+}
+
+.property-card-footer {
+  background: rgb(var(--to));
+}
+
+.ranking-row,
+.stat-log-row {
+  border-left: 0;
+}
+
+.ranking-row:hover,
+.stat-log-row:hover {
+  border-left-color: transparent;
+  background: rgb(255 255 255 / 0.025);
 }
 
 /* Texto rico (innerHTML) das descrições — realça <b>/<strong> com a cor do toast. */
@@ -140,12 +995,10 @@ legendary {
   writing-mode: vertical-lr;
 }
 
-/* Fade simples (overlays/troca de rota) */
+/* Transições curtas e limitadas a opacity/transform para não pressionar o CEF. */
 .fade-enter-active,
 .fade-leave-active {
-  transition-property: opacity;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 0.5s;
+  transition: opacity 0.16s ease;
 }
 .fade-enter-from,
 .fade-leave-to {
@@ -155,9 +1008,9 @@ legendary {
 /* Dropdown / lista (vem de baixo) */
 .fade-down-enter-active,
 .fade-down-leave-active {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 0.15s;
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
 }
 .fade-down-enter-from,
 .fade-down-leave-to {
@@ -168,31 +1021,42 @@ legendary {
   opacity: 0;
 }
 
-/* Zoom (modais Popup/Dialog) */
+/* Zoom discreto para modais. */
 .zoom-enter-active,
 .zoom-leave-active {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 0.5s;
-  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
 }
 .zoom-enter-from,
 .zoom-leave-to {
-  --tw-scale-x: 0;
-  --tw-scale-y: 0;
+  --tw-scale-x: 0.96;
+  --tw-scale-y: 0.96;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y))
     rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
     scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   opacity: 0;
 }
 
+.panel-enter-active,
+.panel-leave-active {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+.panel-enter-from,
+.panel-leave-to {
+  opacity: 0;
+  transform: translateY(0.75rem) scale(0.985);
+}
+
 /* TransitionGroup das notificações (toasts) */
 .top-center-move,
 .top-center-enter-active,
 .top-center-leave-active {
-  transition-property: all;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 0.3s;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
 }
 .top-center-enter-from,
 .top-center-leave-to {

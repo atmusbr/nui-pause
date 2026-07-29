@@ -15,28 +15,28 @@ const redeem = () => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Resgatar Código" :icon="Barcode" />
-    <Container
-      class="flex-1 flex flex-col items-center justify-center p-6 gap-6"
-    >
-      <Container class="size-40 p-6">
-        <img :src="'./images/barcode.webp'" class="mix-blend-luminosity" />
-      </Container>
-      <p class="text-white/50 w-96 text-center">
+    <Container class="code-panel flex-1 flex flex-col items-center justify-center p-8">
+      <div class="size-32 p-6 rounded-2xl bg-main/[0.08] ring-1 ring-main/15">
+        <img :src="'./images/barcode.png'" class="mix-blend-luminosity" />
+      </div>
+      <p class="section-eyebrow mt-6">Código promocional</p>
+      <h2 class="mt-2 text-2xl font-bold">Resgate sua recompensa</h2>
+      <p class="mt-3 text-white/40 w-[28rem] text-center text-sm">
         Se você tiver um código, insira-o no campo abaixo e você receberá a
         recompensa.
       </p>
       <input
         type="text"
-        class="rounded-md bg-white/[0.025] ring-1 ring-white/5 py-4 px-6 text-2xl w-[30rem] text-center placeholder:text-white/50 transition-colors focus:bg-white/10"
+        class="ui-input mt-7 py-4 px-6 text-xl w-[30rem] text-center placeholder:text-white/25"
         placeholder="Digite aqui seu código"
         v-model="code"
         @keydown.enter="redeem"
       />
       <button
         :class="[
-          'rounded py-3 px-16 transition-colors cursor-pointer',
+          'action-primary mt-3 rounded-xl py-3 px-16 font-bold transition-colors cursor-pointer',
           theme.grayscale
             ? 'bg-white text-from hover:bg-neutral-300'
             : 'bg-main text-mainText hover:bg-mainHover',

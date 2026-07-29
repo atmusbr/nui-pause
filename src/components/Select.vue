@@ -155,7 +155,7 @@ watch(open, async (value) => {
   <div ref="selectRef" class="w-full relative">
     <div
       :class="[
-        'relative z-0 w-full ring-1 ring-white/5 rounded pl-3 h-12 transition-colors flex items-center',
+        'relative z-0 w-full ring-1 ring-white/5 rounded-sm pl-3 h-12 transition-colors flex items-center',
         [
           open ? 'bg-white/10' : 'bg-white/[0.025]',
           disabled ? '' : 'cursor-pointer',
@@ -186,7 +186,7 @@ watch(open, async (value) => {
       <Teleport v-if="open" to="body">
         <div
           :style="dropdownStyle"
-          class="absolute z-[9999] bg-from ring-1 p-2 ring-white/5 after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-white/[0.025] after:z-0 space-y-1 animate-fade-in rounded-lg mt-2 flex flex-col items-stretch max-h-64"
+          class="absolute z-[9999] bg-from ring-1 p-2 ring-white/5 border-l-2 border-main/60 after:absolute after:top-0 after:left-0 after:w-full after:h-full after:bg-white/[0.025] after:z-0 space-y-1 animate-fade-in rounded-sm mt-2 flex flex-col items-stretch max-h-64"
           ref="dropdownRef"
         >
           <div v-if="(!hideSearch && filtered.length > 7) || query">

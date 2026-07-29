@@ -85,7 +85,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col items-stretch gap-4">
+  <div class="content-page flex flex-col items-stretch gap-4">
     <PageTitle title="Passe de Batalha" :icon="Battlepass">
       <template #append>
         <div class="flex items-center gap-4">
