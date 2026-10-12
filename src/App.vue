@@ -31,7 +31,6 @@ import Trophy from "@icons/Trophy.vue";
 import Chart from "@icons/Chart.vue";
 import Gift from "@icons/Gift.vue";
 import Barcode from "@icons/Barcode.vue";
-import Kills from "@icons/Kills.vue";
 import Skins from "@icons/Skins.vue";
 import Map from "@icons/Map.vue";
 import Settings from "@icons/Settings.vue";
@@ -64,21 +63,21 @@ const loadConfig = async () => {
       settings.premium = Premium.map((e) =>
         Array.isArray(e.Selectables) && e.Selectables.length !== 0
           ? {
-              ...e,
-              Selectables: e.Selectables.map(({ Name, Options }) => ({
-                Name,
-                Options: formatString(Options, "{{Index}}", "{{Name}}", true),
-              })),
-            }
+            ...e,
+            Selectables: e.Selectables.map(({ Name, Options }) => ({
+              Name,
+              Options: formatString(Options, "{{Index}}", "{{Name}}", true),
+            })),
+          }
           : {
-              Name: e.Name,
-              Image: e.Image,
-              Permission: e.Permission,
-              Price: e.Price,
-              Discount: e.Discount,
-              Duration: e.Duration,
-              Rewards: e.Rewards,
-            },
+            Name: e.Name,
+            Image: e.Image,
+            Permission: e.Permission,
+            Price: e.Price,
+            Discount: e.Discount,
+            Duration: e.Duration,
+            Rewards: e.Rewards,
+          },
       );
       settings.propertys.list = Propertys;
       settings.propertys.categories = [
@@ -201,7 +200,6 @@ onMounted(async () => {
         battlepass: true,
         boxes: true,
         marketplace: true,
-        skinweapon: true,
         ranking: true,
         daily: true,
         code: true,
@@ -220,197 +218,85 @@ onMounted(async () => {
   <div class="size-full flex items-center justify-center">
     <Toasts />
     <Transition name="fade">
-      <div
-        v-if="settings.display"
-        class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none"
-      >
+      <div v-if="settings.display" class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none">
         <div class="opacity-50">
-          <Scribble
-            :class="[
-              'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
-          <Scribble
-            :class="[
-              'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
-          <Scribble
-            :class="[
-              'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
-          <Scribble
-            :class="[
-              'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
-            ]"
-          />
-          <div
-            :class="[
-              'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale
-                ? 'bg-shadow-circle-grayscale'
-                : 'bg-shadow-circle',
-            ]"
-          ></div>
+          <Scribble :class="[
+            'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]"></div>
+          <Scribble :class="[
+            'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
+            theme.grayscale ? 'text-white opacity-50' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]"></div>
+          <Scribble :class="[
+            'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
+            theme.grayscale ? 'text-white' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]"></div>
+          <Scribble :class="[
+            'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
+            theme.grayscale ? 'text-white opacity-50' : 'text-main',
+          ]" />
+          <div :class="[
+            'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
+            theme.grayscale
+              ? 'bg-shadow-circle-grayscale'
+              : 'bg-shadow-circle',
+          ]"></div>
         </div>
       </div>
     </Transition>
     <Transition name="zoom">
-      <div
-        v-if="settings.display"
-        class="relative w-[87rem] h-[51rem] rounded-2xl shadow-md p-10 flex flex-col gap-10 bg-from/90 ring-1 ring-white/10"
-      >
+      <div v-if="settings.display"
+        class="relative w-[87rem] h-[51rem] rounded-2xl shadow-md p-10 flex flex-col gap-10 bg-from/90 ring-1 ring-white/10">
         <Loading v-if="settings.loading" text="Carregando dados." />
         <template v-else>
           <div class="flex-1 overflow-hidden relative">
             <router-view v-slot="{ Component }">
               <Transition name="fade">
-                <component
-                  :is="Component"
-                  class="absolute top-0 left-0 size-full"
-                />
+                <component :is="Component" class="absolute top-0 left-0 size-full" />
               </Transition>
             </router-view>
           </div>
           <Container class="mx-auto h-16 min-h-16 px-6 flex items-center gap-5">
             <MenuLink :icon="Grid" title="Página Inicial" name="Home" />
-            <MenuLink
-              v-if="theme.menus?.premium"
-              :icon="Star"
-              title="Premium"
-              name="Premium"
-            />
-            <MenuLink
-              v-if="theme.menus?.propertys"
-              :icon="Home"
-              title="Propriedades"
-              name="Propertys"
-            />
-            <MenuLink
-              v-if="theme.menus?.store"
-              :icon="Bag"
-              title="Loja"
-              name="Store"
-            />
-            <MenuLink
-              v-if="theme.menus?.furnitures"
-              :icon="Furniture"
-              title="Móveis"
-              name="Furnitures"
-            />
-            <MenuLink
-              v-if="theme.menus?.battlepass"
-              :icon="Battlepass"
-              title="Passe de Batalha"
-              name="Battlepass"
-            />
-            <MenuLink
-              v-if="theme.menus?.boxes"
-              :icon="Box"
-              title="Caixas"
-              name="Boxes"
-            />
-            <MenuLink
-              v-if="theme.menus?.marketplace"
-              :icon="Cart"
-              title="Marketplace"
-              name="Marketplace"
-            />
-            <MenuLink
-              v-if="theme.menus?.ranking"
-              :icon="Trophy"
-              title="Ranking"
-              name="Ranking"
-            />
-            <MenuLink
-              v-if="theme.menus?.statistics"
-              :icon="Chart"
-              title="Estatísticas"
-              name="Statistics"
-            />
-            <MenuLink
-              v-if="theme.menus?.daily"
-              :icon="Gift"
-              title="Recompensa Diária"
-              name="Daily"
-            />
-            <MenuLink
-              v-if="theme.menus?.code"
-              :icon="Barcode"
-              title="Resgatar Código"
-              name="Code"
-            />
-            <MenuLink
-              v-if="theme.menus?.skinweapon"
-              :icon="Kills"
-              title="Skins"
-              as="button"
-              @click="settings.close('Skinweapon')"
-            />
-            <MenuLink
-              v-if="theme.menus?.hud"
-              :icon="Skins"
-              title="Personalizar HUD"
-              as="button"
-              @click="settings.close('Hud')"
-            />
-            <MenuLink
-              v-if="theme.menus?.tutorials"
-              :icon="Tutorials"
-              title="Tutoriais"
-              as="button"
-              @click="settings.close('Tutorials')"
-            />
-            <MenuLink
-              v-if="theme.menus?.map"
-              :icon="Map"
-              title="Mapa"
-              as="button"
-              @click="settings.close('Map')"
-            />
-            <MenuLink
-              v-if="theme.menus?.settings"
-              :icon="Settings"
-              title="Configurações"
-              as="button"
-              @click="settings.close('Settings')"
-            />
-            <MenuLink
-              v-if="theme.menus?.disconnect"
-              :icon="Logout"
-              title="Sair"
-              as="button"
-              @click="settings.close('Disconnect')"
-            />
+            <MenuLink v-if="theme.menus?.premium" :icon="Star" title="Premium" name="Premium" />
+            <MenuLink v-if="theme.menus?.propertys" :icon="Home" title="Propriedades" name="Propertys" />
+            <MenuLink v-if="theme.menus?.store" :icon="Bag" title="Loja" name="Store" />
+            <MenuLink v-if="theme.menus?.furnitures" :icon="Furniture" title="Móveis" name="Furnitures" />
+            <MenuLink v-if="theme.menus?.battlepass" :icon="Battlepass" title="Passe de Batalha" name="Battlepass" />
+            <MenuLink v-if="theme.menus?.boxes" :icon="Box" title="Caixas" name="Boxes" />
+            <MenuLink v-if="theme.menus?.marketplace" :icon="Cart" title="Marketplace" name="Marketplace" />
+            <MenuLink v-if="theme.menus?.ranking" :icon="Trophy" title="Ranking" name="Ranking" />
+            <MenuLink v-if="theme.menus?.statistics" :icon="Chart" title="Estatísticas" name="Statistics" />
+            <MenuLink v-if="theme.menus?.daily" :icon="Gift" title="Recompensa Diária" name="Daily" />
+            <MenuLink v-if="theme.menus?.code" :icon="Barcode" title="Resgatar Código" name="Code" />
+            <MenuLink v-if="theme.menus?.hud" :icon="Skins" title="Personalizar HUD" as="button"
+              @click="settings.close('Hud')" />
+            <MenuLink v-if="theme.menus?.tutorials" :icon="Tutorials" title="Tutoriais" as="button"
+              @click="settings.close('Tutorials')" />
+            <MenuLink v-if="theme.menus?.map" :icon="Map" title="Mapa" as="button" @click="settings.close('Map')" />
+            <MenuLink v-if="theme.menus?.settings" :icon="Settings" title="Configurações" as="button"
+              @click="settings.close('Settings')" />
+            <MenuLink v-if="theme.menus?.disconnect" :icon="Logout" title="Sair" as="button"
+              @click="settings.close('Disconnect')" />
           </Container>
         </template>
       </div>
