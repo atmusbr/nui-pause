@@ -36,7 +36,6 @@ import Map from "@icons/Map.vue";
 import Settings from "@icons/Settings.vue";
 import Logout from "@icons/Logout.vue";
 import Furniture from "@icons/Furniture.vue";
-import Tutorials from "@icons/Tutorials.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -192,7 +191,6 @@ onMounted(async () => {
     pause: {
       variable: "menus",
       default: {
-        tutorials: true,
         premium: true,
         propertys: true,
         store: true,
@@ -290,8 +288,6 @@ onMounted(async () => {
             <MenuLink v-if="theme.menus?.code" :icon="Barcode" title="Resgatar Código" name="Code" />
             <MenuLink v-if="theme.menus?.hud" :icon="Skins" title="Personalizar HUD" as="button"
               @click="settings.close('Hud')" />
-            <MenuLink v-if="theme.menus?.tutorials" :icon="Tutorials" title="Tutoriais" as="button"
-              @click="settings.close('Tutorials')" />
             <MenuLink v-if="theme.menus?.map" :icon="Map" title="Mapa" as="button" @click="settings.close('Map')" />
             <MenuLink v-if="theme.menus?.settings" :icon="Settings" title="Configurações" as="button"
               @click="settings.close('Settings')" />
