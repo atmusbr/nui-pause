@@ -1824,7 +1824,19 @@ if (import.meta.env.DEV && isBrowser()) {
     Map: noop("Map"),
     Settings: noop("Settings"),
     Disconnect: noop("Disconnect"),
-    Code: ok("Code"),
+    Code: async (body) => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      const code = String(body.Code || "").trim();
+      if (code.toUpperCase() === "ERRO") throw new Error("Falha de conexão simulada");
+      const invalid = code.toUpperCase() === "INVALIDO" || !code;
+      const used = code.toUpperCase() === "USADO";
+      window.postMessage({ Action: "Notify", Payload: {
+        Title: invalid || used ? "Aviso" : "Parabéns",
+        Message: invalid ? "Código inválido." : used ? "Código já resgatado." : "Código resgatado com sucesso.",
+        Type: invalid || used ? "amarelo" : "verde",
+      } }, "*");
+      return !invalid && !used;
+    },
     StoreBuy: ok("StoreBuy"),
     PremiumBuy: (b) => {
       console.log("[mock] PremiumBuy", b);

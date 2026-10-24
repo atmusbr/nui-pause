@@ -30,7 +30,6 @@ import Cart from "@icons/Cart.vue";
 import Trophy from "@icons/Trophy.vue";
 import Chart from "@icons/Chart.vue";
 import Gift from "@icons/Gift.vue";
-import Barcode from "@icons/Barcode.vue";
 import Skins from "@icons/Skins.vue";
 import Map from "@icons/Map.vue";
 import Settings from "@icons/Settings.vue";
@@ -243,17 +242,17 @@ onMounted(async () => {
     </Transition>
     <Transition name="zoom">
       <div v-if="settings.display"
-        class="relative w-[87rem] h-[51rem] rounded-2xl shadow-md p-10 flex flex-col gap-10 bg-from/90 ring-1 ring-white/10">
+        class="pause-shell relative w-[87rem] h-[51rem] rounded-2xl shadow-md p-10 flex flex-col gap-8 bg-from/90 ring-1 ring-white/10">
         <Loading v-if="settings.loading" text="Carregando dados." />
         <template v-else>
-          <div class="flex-1 overflow-hidden relative">
+          <div class="flex-1 min-h-0 overflow-hidden relative">
             <router-view v-slot="{ Component }">
               <Transition name="fade">
                 <component :is="Component" class="absolute top-0 left-0 size-full" />
               </Transition>
             </router-view>
           </div>
-          <Container class="mx-auto h-16 min-h-16 px-6 flex items-center gap-5">
+          <Container class="mx-auto h-16 min-h-16 px-4 flex items-center gap-2" role="navigation" aria-label="Menu do pause">
             <MenuLink :icon="Grid" title="Página Inicial" name="Home" />
             <MenuLink v-if="theme.menus?.premium" :icon="Star" title="Premium" name="Premium" />
             <MenuLink v-if="theme.menus?.propertys" :icon="Home" title="Propriedades" name="Propertys" />
@@ -264,7 +263,6 @@ onMounted(async () => {
             <MenuLink v-if="theme.menus?.ranking" :icon="Trophy" title="Ranking" name="Ranking" />
             <MenuLink v-if="theme.menus?.statistics" :icon="Chart" title="Estatísticas" name="Statistics" />
             <MenuLink v-if="theme.menus?.daily" :icon="Gift" title="Recompensa Diária" name="Daily" />
-            <MenuLink v-if="theme.menus?.code" :icon="Barcode" title="Resgatar Código" name="Code" />
             <MenuLink v-if="theme.menus?.hud" :icon="Skins" title="Personalizar HUD" as="button"
               @click="settings.close('Hud')" />
             <MenuLink v-if="theme.menus?.map" :icon="Map" title="Mapa" as="button" @click="settings.close('Map')" />

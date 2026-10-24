@@ -9,6 +9,7 @@ import { applyDiscount } from "@utils/applyDiscount";
 import { formatDuration } from "@utils/formatDuration";
 import PageTitle from "@components/PageTitle.vue";
 import Container from "@components/Container.vue";
+import AssetImage from "@components/AssetImage.vue";
 import Loading from "@components/Loading.vue";
 import Empty from "@components/Empty.vue";
 import Dialog from "@components/Dialog.vue";
@@ -124,6 +125,7 @@ onMounted(() => {
             <img
               :src="`./images/premium/${item.Image}.webp`"
               class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full opacity-30"
+              @error="$event.target.style.display = 'none'"
             />
             <div
               v-if="owned[index]"
@@ -137,8 +139,9 @@ onMounted(() => {
               Ativo
             </div>
             <Container class="relative w-28 h-28 p-2.5">
-              <img
+              <AssetImage
                 :src="`./images/premium/${item.Image}.webp`"
+                :fallback="Star"
                 class="w-full h-full"
               />
             </Container>
@@ -228,8 +231,9 @@ onMounted(() => {
     >
       <div v-if="selected" class="flex flex-col items-center text-center gap-4">
         <Container class="w-28 h-28 p-2.5">
-          <img
+          <AssetImage
             :src="`./images/premium/${selected.Image}.webp`"
+            :fallback="Star"
             class="w-full h-full"
           />
         </Container>

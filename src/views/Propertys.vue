@@ -11,6 +11,7 @@ import Container from "@components/Container.vue";
 import Loading from "@components/Loading.vue";
 import Empty from "@components/Empty.vue";
 import Dialog from "@components/Dialog.vue";
+import AssetImage from "@components/AssetImage.vue";
 import Home from "@icons/Home.vue";
 import Diamond from "@icons/Diamond.vue";
 import Pin from "@icons/Pin.vue";
@@ -104,13 +105,15 @@ onMounted(() => {
             "
           >
             <template v-if="selected">
-              <img
+              <AssetImage
                 :src="`./images/propertys/${selected.Image}.webp`"
-                class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full opacity-30"
+                :fallback="Home"
+                class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full aspect-square opacity-30"
               />
-              <img
+              <AssetImage
                 :src="`./images/propertys/${selected.Image}.webp`"
-                class="w-full object-cover object-center aspect-video gradient-mask-b-50 -mb-20"
+                :fallback="Home" fit="cover"
+                class="w-full shrink-0 aspect-video gradient-mask-b-50 -mb-20"
               />
               <button
                 v-tooltip="`Marcar rota para ${selected.Name}`"
@@ -208,7 +211,7 @@ onMounted(() => {
               v-for="(category, ci) in settings.propertys.categories"
               :key="ci"
               :class="[
-                'py-2 px-4 cursor-pointer transition',
+                'py-2 px-3 text-sm cursor-pointer transition',
                 settings.propertys.activeCategory == category
                   ? theme.grayscale
                     ? '!bg-white/30 !ring-white/50'
@@ -246,13 +249,15 @@ onMounted(() => {
                 ]"
                 @click="selectedIndex = prop.Index"
               >
-                <img
+                <AssetImage
                   :src="`./images/propertys/${prop.Image}.webp`"
-                  class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full opacity-30"
+                  :fallback="Home"
+                  class="absolute z-0 top-0 left-0 scale-[2] -translate-y-1/2 blur-[4rem] w-full aspect-square opacity-30"
                 />
-                <img
+                <AssetImage
                   :src="`./images/propertys/${prop.Image}.webp`"
-                  class="w-full object-cover object-center aspect-video gradient-mask-b-50 -mb-20"
+                  :fallback="Home" fit="cover"
+                  class="w-full shrink-0 aspect-video gradient-mask-b-50 -mb-20"
                 />
                 <div
                   class="relative flex-1 w-full flex flex-col items-center gap-4 p-4 overflow-hidden"
@@ -296,9 +301,10 @@ onMounted(() => {
       :loading="confirming"
     >
       <div v-if="selected" class="flex flex-col items-center text-center gap-6">
-        <img
+        <AssetImage
           :src="`./images/propertys/${selected.Image}.webp`"
-          class="w-full aspect-video object-cover object-center rounded-t gradient-mask-b-50 -mb-20"
+          :fallback="Home" fit="cover"
+          class="w-full shrink-0 aspect-video rounded-t gradient-mask-b-50 -mb-20"
         />
         <div class="flex-1 flex flex-col items-center gap-4">
           <p class="text-xl font-semibold">{{ selected.Name }}</p>

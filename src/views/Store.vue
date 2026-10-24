@@ -208,7 +208,7 @@ onMounted(() => {
             Selecione um item ao lado
           </div>
         </Container>
-        <div class="flex-1 flex flex-col items-stretch gap-2">
+        <div class="flex-1 min-w-0 flex flex-col items-stretch gap-3">
           <div
             v-if="settings.store.categories.length > 0"
             class="flex items-center flex-wrap gap-2"
@@ -217,7 +217,7 @@ onMounted(() => {
               v-for="(category, ci) in settings.store.categories"
               :key="ci"
               :class="[
-                'py-2 px-4 cursor-pointer transition',
+                'py-2 px-3 text-sm cursor-pointer transition',
                 settings.store.activeCategory == category
                   ? theme.grayscale
                     ? '!bg-white/30 !ring-white/50'

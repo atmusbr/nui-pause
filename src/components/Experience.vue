@@ -41,8 +41,8 @@ import { formatNumber as format } from "@utils/formatNumber";
 </script>
 
 <template>
-  <Container class="p-5 flex items-center gap-5">
-    <div class="relative">
+  <Container class="p-4 flex items-center gap-3">
+    <div class="relative shrink-0">
       <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
         <circle
           class="stroke-white/5"
@@ -75,7 +75,7 @@ import { formatNumber as format } from "@utils/formatNumber";
     <div class="flex-1 overflow-hidden space-y-1">
       <div class="flex items-end justify-between gap-3 text-sm">
         <p class="font-semibold truncate">{{ title }}</p>
-        <p class="text-white/20 whitespace-nowrap">{{ format(xp) }} XP</p>
+        <p class="text-white/40 whitespace-nowrap text-xs tabular-nums">{{ format(xp) }} XP</p>
       </div>
       <div class="rounded h-1.5 w-full bg-white/5 overflow-hidden">
         <div

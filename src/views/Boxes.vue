@@ -3,6 +3,7 @@ import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import PageTitle from "@components/PageTitle.vue";
 import Container from "@components/Container.vue";
+import AssetImage from "@components/AssetImage.vue";
 import Empty from "@components/Empty.vue";
 import Box from "@icons/Box.vue";
 import Diamond from "@icons/Diamond.vue";
@@ -38,23 +39,23 @@ import { formatNumber as format } from "@utils/formatNumber";
           <div class="pt-2 px-2 w-full">
             <Container
               :class="[
-                'bg-white/[0.025] text-center truncate p-2.5 text-sm font-semibold transition-colors',
+                'bg-white/[0.025] text-center h-14 p-2.5 text-sm font-semibold transition-colors flex items-center justify-center',
                 theme.grayscale
                   ? 'group-hover:bg-white/10 group-hover:text-white'
                   : 'group-hover:bg-main/10 group-hover:text-main',
               ]"
             >
-              {{ box.Name }}
+              <span class="line-clamp-2 leading-snug" :title="box.Name">{{ box.Name }}</span>
             </Container>
           </div>
           <div class="flex flex-col items-center p-4">
-            <img
+            <AssetImage
               :src="`./images/boxes/${box.Image}.webp`"
               loading="lazy"
               class="aspect-square w-9/12"
             />
             <div
-              class="mt-2 relative rounded bg-from/70 py-1 px-4 flex items-center gap-2"
+              class="mt-2 relative rounded bg-from/70 py-1 px-2 flex items-center justify-center gap-1.5 whitespace-nowrap tabular-nums"
             >
               <div
                 :class="[

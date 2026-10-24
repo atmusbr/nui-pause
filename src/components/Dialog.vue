@@ -13,6 +13,7 @@ const props = defineProps({
   title: { type: String, required: true, default: "Título" },
   icon: { type: Object, required: true },
   loading: { type: Boolean, required: false, default: false },
+  confirmDisabled: { type: Boolean, default: false },
 });
 const emit = defineEmits(["close", "confirm"]);
 
@@ -24,7 +25,7 @@ const close = () => {
   if (!props.loading) emit("close");
 };
 const confirm = () => {
-  if (!props.loading) emit("confirm");
+  if (!props.loading && !props.confirmDisabled) emit("confirm");
 };
 
 onClickOutside(target, () => close(), { ignore: dialogIgnore });
@@ -44,13 +45,17 @@ onClickOutside(target, () => close(), { ignore: dialogIgnore });
         class="fixed top-0 left-0 w-full h-full flex items-center justify-center p-8 z-[9995]"
       >
         <div
-          class="bg-from/80 p-7 rounded-2xl shadow-sm flex flex-col w-[35rem] backdrop-blur-sm"
+          class="bg-from/80 p-7 rounded-2xl shadow-sm ring-1 ring-white/10 flex flex-col w-[35rem] max-w-full max-h-[90vh] overflow-y-auto scrollbar-hide backdrop-blur-sm"
           ref="target"
+          :id="id"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="title"
         >
           <div
-            class="overflow-hidden rounded-lg bg-white/[0.025] ring-1 ring-white/5 p-5 px-7 flex items-center justify-between mb-8"
+            class="shrink-0 rounded-md bg-white/[0.025] ring-1 ring-white/5 py-3 px-5 flex items-center justify-between gap-4 mb-6"
           >
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3 min-w-0">
               <component
                 :is="icon"
                 :class="[
@@ -58,23 +63,26 @@ onClickOutside(target, () => close(), { ignore: dialogIgnore });
                   theme.grayscale ? 'text-white/50' : 'text-main',
                 ]"
               />
-              <p class="font-extrabold text-lg">{{ title }}</p>
+              <p class="font-semibold text-lg truncate">{{ title }}</p>
             </div>
-            <Close
-              class="w-4 h-4 text-white/20 min-w-max transition-colors hover:text-white/50 cursor-pointer"
+            <button
+              type="button"
+              aria-label="Fechar"
+              :disabled="loading"
+              class="size-8 shrink-0 rounded flex items-center justify-center text-white/40 transition-colors hover:text-white hover:bg-white/5 disabled:cursor-wait focus-visible:outline-white/50"
               @click="close"
-            />
+            ><Close class="w-4 h-4" /></button>
           </div>
           <slot />
-          <div class="w-full flex flex-col items-center text-center mt-8">
+          <div class="w-full shrink-0 flex flex-col items-center text-center mt-6">
             <button
               :class="[
-                'rounded-lg py-3 px-16 flex items-center gap-2 transition-colors',
+                'rounded-md min-h-12 min-w-40 py-3 px-10 flex items-center justify-center gap-2 font-medium transition-colors',
                 theme.grayscale
                   ? 'bg-white text-from hover:bg-neutral-300 disabled:bg-white/50 disabled:hover:bg-white/50'
                   : 'bg-main hover:bg-mainHover text-mainText disabled:bg-main/50 disabled:hover:bg-main/50 disabled:text-mainText/50',
               ]"
-              :disabled="loading"
+              :disabled="loading || confirmDisabled"
               @click="confirm"
             >
               <Spinner v-if="loading" class="size-5 min-w-5" />

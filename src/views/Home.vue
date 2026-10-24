@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Autoplay, Navigation, Mousewheel, FreeMode } from "swiper/modules";
 import { notify } from "@/stores/notifications";
@@ -13,6 +13,9 @@ import Container from "@components/Container.vue";
 import Loading from "@components/Loading.vue";
 import Empty from "@components/Empty.vue";
 import Dialog from "@components/Dialog.vue";
+import RedeemCodeModal from "@components/RedeemCodeModal.vue";
+import AssetImage from "@components/AssetImage.vue";
+import Barcode from "@icons/Barcode.vue";
 import Experience from "@components/Experience.vue";
 import Bag from "@icons/Bag.vue";
 import Box from "@icons/Box.vue";
@@ -24,6 +27,10 @@ import ChevronLeft from "@icons/ChevronLeft.vue";
 import ChevronRight from "@icons/ChevronRight.vue";
 
 const settings = useSettingsStore();
+const codeShow = ref(false);
+watch(() => [settings.display, theme.value.menus?.code], ([display, enabled]) => {
+  if (!display || !enabled) codeShow.value = false;
+});
 const loading = ref(true);
 const experience = ref([]);
 const shopping = ref([]);
@@ -120,14 +127,14 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex items-stretch gap-5">
+  <div class="flex items-stretch gap-4">
     <Loading v-if="loading" text="Carregando dados." />
     <template v-else>
-      <div class="flex-1 h-full flex flex-col gap-5 overflow-hidden">
-        <div class="flex-1 flex items-stretch gap-5">
+      <div class="flex-1 min-w-0 h-full flex flex-col gap-4 overflow-hidden">
+        <div class="flex-1 min-h-0 flex items-stretch gap-4">
           <Container
             v-if="theme.menus?.store"
-            class="flex-1 flex items-center justify-center relative"
+            class="flex-1 min-w-0 flex items-center justify-center relative"
           >
             <Empty
               v-if="settings.sales.length <= 0"
@@ -160,7 +167,7 @@ onMounted(async () => {
                     ]"
                     @click="isActive ? openDialog(true, sale.Key) : null"
                   >
-                    <p>Promoção</p>
+                    <p class="font-medium">Promoção</p>
                     <p class="text-white/50 truncate w-full px-2 text-center">
                       {{ sale.Name }}
                     </p>
@@ -172,7 +179,7 @@ onMounted(async () => {
                           : 'bg-main/5 ring-main/10',
                       ]"
                     >
-                      <img :src="itemImage(sale.Index)" class="w-full h-full" />
+                      <img :src="itemImage(sale.Index)" class="w-full h-full object-contain" />
                     </div>
                     <div
                       class="mt-8 rounded bg-from/50 py-1 px-4 flex items-center gap-2"
@@ -214,7 +221,7 @@ onMounted(async () => {
           </Container>
           <Container
             :class="[
-              'flex flex-col justify-between gap-4 py-7 px-6',
+              'home-player flex flex-col justify-between gap-4 p-6',
               theme.menus?.store ? 'w-96' : 'w-full',
             ]"
           >
@@ -229,10 +236,10 @@ onMounted(async () => {
                 />
               </Container>
               <div class="flex flex-col overflow-hidden">
-                <p class="font-semibold text truncate">
+                <p class="font-semibold truncate" :title="settings.player.Name">
                   {{ settings.player.Name }}
                 </p>
-                <p class="text-white/50 text-sm">{{
+                <p class="text-white/50 text-xs leading-relaxed line-clamp-2">{{
                   settings.player.Playing
                 }}</p>
               </div>
@@ -243,7 +250,7 @@ onMounted(async () => {
               </Container>
             </div>
             <div class="flex items-center gap-3">
-              <p>Veja suas informações</p>
+              <p class="text-sm font-medium text-white/70">Suas informações</p>
               <div class="h-0.5 flex-1 bg-white/5"></div>
             </div>
             <div class="flex items-center justify-between">
@@ -332,7 +339,7 @@ onMounted(async () => {
             >
               x{{ format(item.Amount) }}
             </p>
-            <img :src="itemImage(item.Index)" class="relative z-0 w-16 h-16" />
+            <img :src="itemImage(item.Index)" class="relative z-0 w-16 h-16 object-contain" />
           </Container>
         </Container>
         <div
@@ -342,7 +349,7 @@ onMounted(async () => {
             (hasBox(0) || (settings.homeBoxes.length >= 2 && hasBox(1)))
           "
           :class="[
-            'flex items-stretch gap-5',
+            'flex items-stretch gap-4',
             theme.menus?.store
               ? 'h-36 min-h-36 max-h-36'
               : 'h-52 min-h-52 max-h-52',
@@ -358,10 +365,10 @@ onMounted(async () => {
                 name: 'BoxesDetails',
                 params: { id: (settings.homeBoxes[e - 1] || 1) - 1 },
               }"
-              class="flex-1"
+              class="flex-1 min-w-0"
             >
               <Container
-                class="size-full px-4 relative group cursor-pointer flex items-center justify-center gap-4"
+                class="size-full px-4 relative group cursor-pointer flex items-center justify-center gap-3"
               >
                 <div
                   :class="[
@@ -375,7 +382,7 @@ onMounted(async () => {
                   <p class="relative text-xl font-semibold">Abrir caixa</p>
                 </div>
                 <div
-                  class="relative size-32 min-w-32 max-w-32 aspect-square flex items-center justify-center"
+                  class="relative size-24 shrink-0 aspect-square flex items-center justify-center"
                 >
                   <template v-for="t in 2" :key="t">
                     <div
@@ -387,23 +394,23 @@ onMounted(async () => {
                         },
                       ]"
                     >
-                      <img
+                      <AssetImage
                         v-if="getBox(e - 1)"
                         :src="`./images/boxes/${getBox(e - 1)?.Image}.webp`"
-                        class="size-32 min-w-32 aspect-square -rotate-[15deg]"
+                        class="size-24 shrink-0 aspect-square -rotate-[15deg]"
                       />
                     </div>
                   </template>
                 </div>
                 <div
                   v-if="getBox(e - 1)"
-                  class="flex flex-col items-center justify-center gap-2"
+                  class="min-w-0 flex-1 flex flex-col items-center justify-center gap-2"
                 >
-                  <p class="font-semibold text-center">
+                  <p class="font-semibold text-sm text-center leading-snug line-clamp-2" :title="getBox(e - 1).Name">
                     {{ getBox(e - 1).Name }}
                   </p>
                   <div
-                    class="rounded bg-from/70 py-1 px-4 flex items-center gap-2"
+                    class="rounded bg-from/70 py-1 px-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm tabular-nums"
                   >
                     <div
                       :class="[
@@ -438,26 +445,41 @@ onMounted(async () => {
           </template>
         </div>
       </div>
-      <Container class="w-80 h-full flex flex-col gap-6 py-6 px-4">
-        <Swiper
-          class="size-full"
-          :modules="[Mousewheel, FreeMode]"
-          slides-per-view="auto"
-          :space-between="10"
-          :mousewheel="true"
-          :free-mode="true"
-          direction="vertical"
-        >
-          <SwiperSlide
-            v-for="(exp, index) in sortedExperience"
-            :key="index"
-            class="!h-auto"
+      <div class="w-80 min-w-80 h-full flex flex-col gap-4">
+        <button v-if="theme.menus?.code" type="button"
+          :class="['w-full shrink-0 rounded-md ring-1 py-4 px-5 flex items-center justify-center gap-3 transition-colors focus-visible:outline-white/50', theme.grayscale ? 'bg-white/5 ring-white/10 hover:bg-white/10 text-white' : 'bg-main/10 ring-main/20 text-main hover:bg-main/20']"
+          @click="codeShow = true">
+          <Barcode class="size-5" />
+          <span class="font-semibold">Resgatar código</span>
+        </button>
+        <Container class="flex-1 min-h-0 flex flex-col gap-4 p-4">
+          <div class="flex items-center justify-between gap-3 shrink-0">
+            <p class="text-sm font-semibold">Experiências</p>
+            <p class="text-xs text-white/40">Níveis e XP</p>
+          </div>
+          <Empty v-if="!sortedExperience.length" text="Nenhuma experiência registrada." />
+          <Swiper
+            v-else
+            class="w-full flex-1 min-h-0"
+            :modules="[Mousewheel, FreeMode]"
+            slides-per-view="auto"
+            :space-between="10"
+            :mousewheel="true"
+            :free-mode="true"
+            direction="vertical"
           >
-            <Experience :title="exp[0]" :xp="exp[1]" />
-          </SwiperSlide>
-        </Swiper>
-      </Container>
+            <SwiperSlide
+              v-for="(exp, index) in sortedExperience"
+              :key="index"
+              class="!h-auto"
+            >
+              <Experience :title="exp[0]" :xp="exp[1]" />
+            </SwiperSlide>
+          </Swiper>
+        </Container>
+      </div>
     </template>
+    <RedeemCodeModal :show="codeShow && settings.display && !!theme.menus?.code" @close="codeShow = false" />
     <Dialog
       :show="!(!dialogShow || !selectedSale)"
       @close="openDialog(false)"

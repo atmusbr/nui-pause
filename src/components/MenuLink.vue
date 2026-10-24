@@ -18,6 +18,9 @@ const route = useRoute();
   <component
     :is="as === 'button' ? 'button' : 'router-link'"
     v-tooltip="title"
+    :aria-label="title"
+    :aria-current="as !== 'button' && (route.name === name || route.meta?.route === name) ? 'page' : undefined"
+    class="pause-menu-item size-10 shrink-0 rounded-md flex items-center justify-center"
     :to="as === 'a' ? { name } : undefined"
     :class="
       as === 'button'

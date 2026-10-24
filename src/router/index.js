@@ -12,7 +12,6 @@ import MarketplaceAnnounce from "@views/MarketplaceAnnounce.vue";
 import Statistics from "@views/Statistics.vue";
 import Ranking from "@views/Ranking.vue";
 import Daily from "@views/Daily.vue";
-import Code from "@views/Code.vue";
 
 const routes = [
   { path: "/", name: "Home", component: Home },
@@ -43,7 +42,7 @@ const routes = [
   { path: "/Statistics", name: "Statistics", component: Statistics },
   { path: "/Ranking", name: "Ranking", component: Ranking },
   { path: "/Daily", name: "Daily", component: Daily },
-  { path: "/Code", name: "Code", component: Code },
+  { path: "/Code", redirect: { name: "Home" } },
 ];
 
 const router = createRouter({

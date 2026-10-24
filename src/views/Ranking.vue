@@ -104,9 +104,9 @@ onMounted(() => load(direction.value, true));
             <Medal v-if="index < 3" class="w-6 h-6" />
             <p v-else>{{ index + 1 }}</p>
           </div>
-          <div class="p-3 text-left flex-1 flex items-center gap-2">
+          <div class="p-3 text-left flex-1 min-w-0 flex items-center gap-2">
             <p class="truncate">{{ player.Name }}</p>
-            <span class="bg-white/10 px-1 rounded text-white/50 text-xs"
+            <span class="bg-white/10 px-1 rounded text-white/50 text-xs shrink-0 tabular-nums"
               >#{{ player.Passport }}</span
             >
           </div>
