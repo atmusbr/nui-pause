@@ -1162,33 +1162,6 @@ if (import.meta.env.DEV && isBrowser()) {
       },
     ],
     Daily: 10,
-    Furnitures: {
-      All: false,
-      List: {
-        furniture_goldenbox: {
-          Category: "Cofres",
-          Discount: 1.0,
-          Price: 125000,
-        },
-        furniture_industrialbox: {
-          Category: "Cofres",
-          Discount: 1.0,
-          Price: 50000,
-        },
-        furniture_officebox: {
-          Category: "Cofres",
-          Discount: 1.0,
-          Price: 25000,
-        },
-        furniture_ornamentbox: {
-          Category: "Cofres",
-          Discount: 1.0,
-          Price: 75000,
-        },
-        furniture_safebox: { Category: "Cofres", Discount: 1.0, Price: 10000 },
-        furniture_simplebox: { Category: "Cofres", Discount: 1.0, Price: 5000 },
-      },
-    },
     HomeBoxes: [1, 2, 3],
     Levels: [
       0, 270, 580, 940, 1350, 1820, 2360, 2980, 3690, 4500, 5440, 6520, 7760,
@@ -1853,7 +1826,6 @@ if (import.meta.env.DEV && isBrowser()) {
     Disconnect: noop("Disconnect"),
     Code: ok("Code"),
     StoreBuy: ok("StoreBuy"),
-    FurnituresBuy: ok("FurnituresBuy"),
     PremiumBuy: (b) => {
       console.log("[mock] PremiumBuy", b);
       return 2592000;

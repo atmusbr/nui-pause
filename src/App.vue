@@ -35,7 +35,6 @@ import Skins from "@icons/Skins.vue";
 import Map from "@icons/Map.vue";
 import Settings from "@icons/Settings.vue";
 import Logout from "@icons/Logout.vue";
-import Furniture from "@icons/Furniture.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -51,7 +50,6 @@ const loadConfig = async () => {
         Premium,
         Propertys,
         Store,
-        Furnitures,
         Battlepass: Bp,
         Boxes,
         MarketplaceTax,
@@ -104,23 +102,6 @@ const loadConfig = async () => {
           settings.store.activeCategory = "Todos";
         } else if (settings.store.categories.length > 0) {
           settings.store.activeCategory = settings.store.categories[0] || "";
-        }
-      }
-      settings.furnitures.list = Furnitures.List;
-      settings.furnitures.categories = [
-        ...new Set(
-          settings.furnituresList
-            .map((e) => e.Category)
-            .filter((e) => typeof e === "string" && e.trim() !== ""),
-        ),
-      ].sort((a, b) => a.localeCompare(b));
-      if (settings.furnitures.categories.length > 0) {
-        if (Furnitures.All) {
-          settings.furnitures.categories.unshift("Todos");
-          settings.furnitures.activeCategory = "Todos";
-        } else if (settings.furnitures.categories.length > 0) {
-          settings.furnitures.activeCategory =
-            settings.furnitures.categories[0] || "";
         }
       }
       settings.battlepass.necessary = Bp.Necessary;
@@ -194,7 +175,6 @@ onMounted(async () => {
         premium: true,
         propertys: true,
         store: true,
-        furnitures: true,
         battlepass: true,
         boxes: true,
         marketplace: true,
@@ -278,7 +258,6 @@ onMounted(async () => {
             <MenuLink v-if="theme.menus?.premium" :icon="Star" title="Premium" name="Premium" />
             <MenuLink v-if="theme.menus?.propertys" :icon="Home" title="Propriedades" name="Propertys" />
             <MenuLink v-if="theme.menus?.store" :icon="Bag" title="Loja" name="Store" />
-            <MenuLink v-if="theme.menus?.furnitures" :icon="Furniture" title="Móveis" name="Furnitures" />
             <MenuLink v-if="theme.menus?.battlepass" :icon="Battlepass" title="Passe de Batalha" name="Battlepass" />
             <MenuLink v-if="theme.menus?.boxes" :icon="Box" title="Caixas" name="Boxes" />
             <MenuLink v-if="theme.menus?.marketplace" :icon="Cart" title="Marketplace" name="Marketplace" />

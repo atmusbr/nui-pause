@@ -13,14 +13,12 @@ import Statistics from "@views/Statistics.vue";
 import Ranking from "@views/Ranking.vue";
 import Daily from "@views/Daily.vue";
 import Code from "@views/Code.vue";
-import Furnitures from "@/views/Furnitures.vue";
 
 const routes = [
   { path: "/", name: "Home", component: Home },
   { path: "/Premium", name: "Premium", component: Premium },
   { path: "/Propertys", name: "Propertys", component: Propertys },
   { path: "/Store", name: "Store", component: Store },
-  { path: "/Furnitures", name: "Furnitures", component: Furnitures },
   { path: "/Battlepass", name: "Battlepass", component: Battlepass },
   {
     path: "/Boxes/:id",

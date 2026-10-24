@@ -21,7 +21,6 @@ export const useSettingsStore = defineStore("settings", () => {
   const premium = ref([]);
   const propertys = ref({ categories: [], activeCategory: "", list: [] });
   const store = ref({ categories: [], activeCategory: "", list: {} });
-  const furnitures = ref({ categories: [], activeCategory: "", list: {} });
   const battlepass = ref({
     necessary: 0,
     price: 0,
@@ -37,14 +36,6 @@ export const useSettingsStore = defineStore("settings", () => {
   // Junta a lista crua da loja com os metadados de item do tema.
   const storeList = computed(() =>
     Object.entries(store.value.list)
-      .map(([key, val]) => {
-        if (theme.value.items && theme.value.items[key])
-          return { Key: key, ...theme.value.items[key], ...val };
-      })
-      .filter(Boolean),
-  );
-  const furnituresList = computed(() =>
-    Object.entries(furnitures.value.list)
       .map(([key, val]) => {
         if (theme.value.items && theme.value.items[key])
           return { Key: key, ...theme.value.items[key], ...val };
@@ -75,15 +66,6 @@ export const useSettingsStore = defineStore("settings", () => {
         ),
   );
 
-  const filteredFurnitures = computed(() =>
-    furnitures.value.activeCategory === "Todos" ||
-    furnitures.value.categories.length <= 0
-      ? furnituresList.value
-      : furnituresList.value.filter(
-          (i) => i.Category === furnitures.value.activeCategory,
-        ),
-  );
-
   return {
     display,
     loading,
@@ -93,17 +75,14 @@ export const useSettingsStore = defineStore("settings", () => {
     premium,
     propertys,
     store,
-    furnitures,
     battlepass,
     boxes,
     marketplaceTax,
     daily,
     tooltip,
     storeList,
-    furnituresList,
     sales,
     filteredStore,
-    filteredFurnitures,
     showTooltip: (event, item) => {
       const itemName = item.Item.split("-")[0];
       if (!itemName) return null;
