@@ -11,7 +11,7 @@ Preservar a composição atual, navegação inferior, cor dinâmica e cards tran
 - Inputs de Dialog seguem o componente do EMS/painel, com label interna e borda de foco do tema.
 - Experiências: cabeçalho, níveis sem compressão e XP mais legível; listas continuam roláveis.
 - Imagens de caixas/premium ausentes recebem fallback com ícones existentes. Não substituir por uma imagem de outro produto.
-- Animações de entrada/saída curtas, com respeito à preferência de movimento reduzido.
+- Preservar o zoom original de abertura/fechamento: escala de 0 a 1 em 0.5s, com a curva elástica existente. Respeitar a preferência de movimento reduzido.
 
 ## Escopo preservado
 Preços, compras, callbacks, permissões, contratos Lua e dados permanecem os mesmos. O resgate de código continua na home e abre um modal. A personalização de mira fica para outra etapa.
